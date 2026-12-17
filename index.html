@@ -350,7 +350,12 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .hours dt{font-weight:620}
 .hours dd{margin:0;font-variant-numeric:tabular-nums;color:var(--muted)}
 .loc__links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
-.map{width:100%;aspect-ratio:16/10;border:0;display:block;border-radius:calc(var(--r-lg) - 8px);margin-top:4px}
+/* Foto van het pand als link naar Google Maps (geen ingebouwde kaart: die plaatst cookies) */
+.loc__map{position:relative;display:block;border-radius:calc(var(--r-lg) - 8px);text-decoration:none}
+.loc__map img{transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.loc__map:hover img{transform:scale(1.03)}
+.loc__mapbtn{position:absolute;left:.85rem;bottom:.85rem;pointer-events:none;box-shadow:var(--shadow-sm)}
+.loc__map:hover .loc__mapbtn{background:var(--indigo-050)}
 
 .status{display:inline-flex;align-items:flex-start;gap:.6rem;font-size:.92rem;font-weight:620;line-height:1.5;margin:0 0 1rem}
 .status:empty{display:none}
@@ -746,7 +751,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
             <address>Pluimpotweg 54, 4695 RS Sint-Maartensdijk</address>
             <p class="status" data-status="smd"></p>
             <dl class="hours"><div><dt>Dinsdag</dt><dd>18:00 – 21:00</dd></div><div><dt>Zaterdag</dt><dd>09:00 – 16:00</dd></div></dl>
-            <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Pluimpotweg%2054%2C%204695%20RS%20Sint-Maartensdijk" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
+            <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pluimpotweg%2054%2C%204695%20RS%20Sint-Maartensdijk" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
           </div>
         </article>
         <article class="loc">
@@ -756,7 +761,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
             <address>Oudelandseweg 9, 3194 AR Hoogvliet</address>
             <p class="status" data-status="hgv"></p>
             <dl class="hours"><div><dt>Woensdag</dt><dd>07:30 – 15:30</dd></div></dl>
-            <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Oudelandseweg%209%2C%203194%20AR%20Hoogvliet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
+            <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oudelandseweg%209%2C%203194%20AR%20Hoogvliet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
           </div>
         </article>
       </div>
@@ -1202,26 +1207,30 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       <div class="sec-head"><h2 class="display t-sec" id="c-loc">Onze locaties.</h2></div>
       <div class="locs">
         <article class="loc">
-          <figure class="ph"><img src="img/pand-smd.webp" alt="Het pand van Easyblast in Sint-Maartensdijk" loading="lazy" width="1080" height="1350"></figure>
+          <a class="loc__map" href="https://www.google.com/maps/search/?api=1&amp;query=Pluimpotweg%2054%2C%204695%20RS%20Sint-Maartensdijk" target="_blank" rel="noopener" aria-label="Bekijk Sint-Maartensdijk op Google Maps (opent in nieuw tabblad)">
+            <figure class="ph"><img src="img/pand-smd.webp" alt="" loading="lazy" width="1080" height="1350"></figure>
+            <span class="btn btn--white btn--sm loc__mapbtn" aria-hidden="true"><svg><use href="#i-pin"/></svg>Bekijk op Google Maps</span>
+          </a>
           <div class="loc__body">
             <div class="loc__top"><h3>Sint-Maartensdijk</h3><span class="badge">Sinds 2014</span></div>
             <address>Pluimpotweg 54, 4695 RS Sint-Maartensdijk</address>
             <p class="status" data-status="smd"></p>
             <dl class="hours"><div><dt>Dinsdag</dt><dd>18:00 – 21:00</dd></div><div><dt>Zaterdag</dt><dd>09:00 – 16:00</dd></div></dl>
-            <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Pluimpotweg%2054%2C%204695%20RS%20Sint-Maartensdijk" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
+            <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pluimpotweg%2054%2C%204695%20RS%20Sint-Maartensdijk" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
           </div>
-          <iframe class="map" title="Kaart van Sint-Maartensdijk" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pluimpotweg%2054%2C%204695%20RS%20Sint-Maartensdijk&amp;z=15&amp;output=embed"></iframe>
         </article>
         <article class="loc">
-          <figure class="ph"><img src="img/pand-hoogvliet.webp" alt="Het pand van Easyblast in Hoogvliet" loading="lazy" width="1119" height="1400"></figure>
+          <a class="loc__map" href="https://www.google.com/maps/search/?api=1&amp;query=Oudelandseweg%209%2C%203194%20AR%20Hoogvliet" target="_blank" rel="noopener" aria-label="Bekijk Hoogvliet op Google Maps (opent in nieuw tabblad)">
+            <figure class="ph"><img src="img/pand-hoogvliet.webp" alt="" loading="lazy" width="1119" height="1400"></figure>
+            <span class="btn btn--white btn--sm loc__mapbtn" aria-hidden="true"><svg><use href="#i-pin"/></svg>Bekijk op Google Maps</span>
+          </a>
           <div class="loc__body">
             <div class="loc__top"><h3>Hoogvliet</h3><span class="badge">Nieuw in 2026</span></div>
             <address>Oudelandseweg 9, 3194 AR Hoogvliet</address>
             <p class="status" data-status="hgv"></p>
             <dl class="hours"><div><dt>Woensdag</dt><dd>07:30 – 15:30</dd></div></dl>
-            <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Oudelandseweg%209%2C%203194%20AR%20Hoogvliet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
+            <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oudelandseweg%209%2C%203194%20AR%20Hoogvliet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
           </div>
-          <iframe class="map" title="Kaart van Hoogvliet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Oudelandseweg%209%2C%203194%20AR%20Hoogvliet&amp;z=15&amp;output=embed"></iframe>
         </article>
       </div>
     </div>
