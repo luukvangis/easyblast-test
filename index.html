@@ -13,6 +13,7 @@
   -------------------------
   Kleuren en lettertypes staan bovenaan in :root.
   De link naar het afsprakensysteem staat in BOOK_URL (in het script onderaan).
+  Het contactformulier: FORMSPREE_ID en RECAPTCHA_SITE_KEY (ook in het script onderaan).
   Foto's: @easyblast_ op Instagram. Lettertype: Archivo (SIL Open Font License).
 -->
 <style>
@@ -454,6 +455,14 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .form__note{margin:0;font-size:.86rem;color:var(--muted)}
 .form__msg{margin:0;font-weight:620;font-size:.95rem;color:var(--indigo)}
 .form__msg:empty{display:none}
+.form__msg.is-error{color:#B02A20}
+.form__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form{position:relative}
+/* Het reCAPTCHA-vinkje is vast 304px breed: op smalle schermen verkleinen, zonder dat het formulier breder wordt */
+.form__captcha{min-width:0;min-height:78px}
+.form__captcha[hidden]{display:none}
+@media (max-width:420px){.form__captcha{transform:scale(.88);transform-origin:0 0;min-height:69px}}
+@media (max-width:345px){.form__captcha{transform:scale(.72);min-height:57px}}
 
 /* ---------- Footer ---------- */
 .site-footer,.site-footer.dark{background:var(--navy-3);color:var(--on-dark-muted);padding-block:clamp(4rem,3rem + 3vw,6.5rem) 2rem;font-size:.95rem}
@@ -1282,8 +1291,10 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 </dialog>
 
 <template id="tpl-form">
-  <form class="form" novalidate>
+  <form class="form" method="post" novalidate>
     <h3 data-form-title>Stuur ons een bericht</h3>
+    <input type="hidden" name="_subject" value="Vraag via de website">
+    <input class="form__hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="field">
       <label for="f-naam">Naam</label>
       <input id="f-naam" name="naam" type="text" autocomplete="name" required>
@@ -1313,8 +1324,9 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       <label for="f-msg">Bericht</label>
       <textarea id="f-msg" name="bericht" rows="5" required></textarea>
     </div>
+    <div class="form__captcha" data-captcha hidden></div>
     <button class="btn btn--primary" type="submit">Verstuur bericht</button>
-    <p class="form__note" data-note>Je mailprogramma opent met je bericht, klaar om te versturen.</p>
+    <p class="form__note" data-note></p>
     <p class="form__msg" role="status" aria-live="polite"></p>
   </form>
 </template>
@@ -1327,6 +1339,17 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
   /* ---------- Instellingen ---------- */
   var BOOK_URL = "https://easyblast-planning.up.railway.app/boeken";
   var EMAIL = "info@easyblast.nl";
+
+  /* Contactformulier via Formspree (formspree.io). Het e-mailadres waar de berichten
+     naartoe gaan, stel je in bij Formspree zelf; het staat niet in deze code.
+     FORMSPREE_ID: de code uit https://formspree.io/f/XXXXXXXX (alleen de XXXXXXXX).
+       Leeg = het formulier opent het mailprogramma van de bezoeker, zoals eerst.
+     RECAPTCHA_SITE_KEY: de "sitekey" van een Google reCAPTCHA v2-vinkje ("Ik ben geen robot").
+       Leeg = Formspree toont na het versturen zelf een reCAPTCHA-pagina.
+       Ingevuld = het vinkje staat in het formulier en de bezoeker blijft op de site.
+       Zet dan bij Formspree onder Settings > CAPTCHA "Custom reCAPTCHA" aan met de geheime sleutel. */
+  var FORMSPREE_ID = "xjyrekbg";
+  var RECAPTCHA_SITE_KEY = "6LdGRkouAAAAAMVMiWUtPHz5xYJXspD0i5Nogs9w";
 
   var TITLES = {
     "home": "Easyblast | Stralen en poedercoaten voor particulieren en bedrijven",
@@ -1405,7 +1428,26 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
   }
   try { paintStatus(); setInterval(paintStatus, 60000); } catch(e) {}
 
-  /* ---------- Contactformulier (opent het mailprogramma) ---------- */
+  /* ---------- Contactformulier ---------- */
+  /* Met FORMSPREE_ID gaat het bericht via Formspree naar het ingestelde e-mailadres.
+     Zonder FORMSPREE_ID opent het mailprogramma van de bezoeker (terugvaloptie). */
+  var FS_URL = FORMSPREE_ID ? "https://formspree.io/f/" + FORMSPREE_ID : "";
+  var useWidget = !!(FS_URL && RECAPTCHA_SITE_KEY && window.fetch && window.FormData);
+  var captchaQueue = [], captchaLoading = false, captchaReady = false;
+
+  /* Het reCAPTCHA-script van Google wordt pas geladen als iemand het formulier gebruikt. */
+  function whenCaptcha(fn){
+    if (captchaReady) { fn(); return; }
+    captchaQueue.push(fn);
+    if (captchaLoading) return;
+    captchaLoading = true;
+    window.ebCaptchaReady = function(){ captchaReady = true; captchaQueue.forEach(function(f){ f(); }); captchaQueue = []; };
+    var s = document.createElement("script");
+    s.src = "https://www.google.com/recaptcha/api.js?onload=ebCaptchaReady&render=explicit&hl=nl";
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+
   var tpl = document.getElementById("tpl-form");
   document.querySelectorAll("[data-form-slot]").forEach(function(slot, i){
     var frag = tpl.content.cloneNode(true);
@@ -1413,22 +1455,80 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     frag.querySelectorAll("label[for]").forEach(function(l){ l.htmlFor = l.htmlFor + "-" + i; });
     var form = frag.querySelector("form");
     var u = slot.getAttribute("data-tone") === "u";
-    if (u) {
-      frag.querySelector("[data-note]").textContent = "Uw mailprogramma opent met uw bericht, klaar om te versturen.";
-      frag.querySelector("[data-form-title]").textContent = "Stuur ons een bericht";
+    var note = frag.querySelector("[data-note]");
+    var box = frag.querySelector("[data-captcha]");
+    var msg = frag.querySelector(".form__msg");
+    var btn = frag.querySelector("button[type=submit]");
+    var widgetId = null;
+
+    if (!FS_URL) {
+      note.textContent = u ? "Uw mailprogramma opent met uw bericht, klaar om te versturen." : "Je mailprogramma opent met je bericht, klaar om te versturen.";
+    } else if (useWidget) {
+      note.textContent = "Dit formulier is beveiligd met reCAPTCHA van Google tegen spam.";
+      box.hidden = false;
+    } else {
+      note.textContent = u ? "Na het versturen bevestigt u kort dat u geen robot bent." : "Na het versturen bevestig je kort dat je geen robot bent.";
     }
+    if (FS_URL) form.action = FS_URL;
+
     var subj = slot.getAttribute("data-subject");
     if (subj) Array.prototype.forEach.call(frag.querySelector("select").options, function(o){ if (o.text === subj) o.selected = true; });
+
+    function say(text, isError){ msg.textContent = text; msg.classList.toggle("is-error", !!isError); }
+    function renderWidget(){
+      if (widgetId !== null) return;
+      widgetId = grecaptcha.render(box, { sitekey: RECAPTCHA_SITE_KEY });
+    }
+    if (useWidget) {
+      form.addEventListener("focusin", function(){ whenCaptcha(renderWidget); }, { once:true });
+    }
+
     form.addEventListener("submit", function(e){
-      e.preventDefault();
-      form.classList.add("was-validated");
-      if (!form.checkValidity()) { form.reportValidity(); return; }
       var f = form.elements;
-      var body = "Naam: " + f.naam.value + "\nE-mail: " + f.email.value + "\nTelefoon: " + (f.telefoon.value || "-") + "\nOnderwerp: " + f.onderwerp.value + "\n\n" + f.bericht.value;
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Vraag via de website: " + f.onderwerp.value) + "&body=" + encodeURIComponent(body);
-      form.querySelector(".form__msg").textContent = u
-        ? "Uw mailprogramma is geopend. Ziet u niets? Mail ons dan direct op " + EMAIL + "."
-        : "Je mailprogramma is geopend. Zie je niets? Mail ons dan direct op " + EMAIL + ".";
+      form.classList.add("was-validated");
+      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+      f._subject.value = "Vraag via de website: " + f.onderwerp.value;
+
+      if (!FS_URL) {
+        e.preventDefault();
+        var body = "Naam: " + f.naam.value + "\nE-mail: " + f.email.value + "\nTelefoon: " + (f.telefoon.value || "-") + "\nOnderwerp: " + f.onderwerp.value + "\n\n" + f.bericht.value;
+        window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(f._subject.value) + "&body=" + encodeURIComponent(body);
+        say(u ? "Uw mailprogramma is geopend. Ziet u niets? Mail ons dan direct op " + EMAIL + "."
+              : "Je mailprogramma is geopend. Zie je niets? Mail ons dan direct op " + EMAIL + ".");
+        return;
+      }
+      if (!useWidget) return; /* gewoon versturen: Formspree toont de reCAPTCHA en een bedankpagina */
+
+      e.preventDefault();
+      var token = widgetId !== null ? grecaptcha.getResponse(widgetId) : "";
+      if (!token) {
+        whenCaptcha(renderWidget);
+        say("Vink eerst \u201cIk ben geen robot\u201d aan.", true);
+        return;
+      }
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = "Bezig met versturen\u2026";
+      say("");
+      fetch(FS_URL, { method:"POST", body:new FormData(form), headers:{ "Accept":"application/json" } })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { ok:r.ok, d:d }; }); })
+        .then(function(res){
+          if (!res.ok) throw new Error((res.d && res.d.errors && res.d.errors[0] && res.d.errors[0].message) || "fout");
+          form.reset();
+          form.classList.remove("was-validated");
+          if (subj) Array.prototype.forEach.call(f.onderwerp.options, function(o){ o.selected = (o.text === subj); });
+          say(u ? "Bedankt, uw bericht is verstuurd. We nemen zo snel mogelijk contact met u op."
+                : "Bedankt, je bericht is verstuurd. We nemen zo snel mogelijk contact met je op.");
+        })
+        .catch(function(){
+          say(u ? "Het versturen is niet gelukt. Probeer het nog eens of mail ons direct op " + EMAIL + "."
+                : "Het versturen is niet gelukt. Probeer het nog eens of mail ons direct op " + EMAIL + ".", true);
+        })
+        .then(function(){
+          btn.disabled = false;
+          btn.textContent = label;
+          if (widgetId !== null) grecaptcha.reset(widgetId);
+        });
     });
     slot.appendChild(frag);
   });
