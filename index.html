@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Easyblast | Zelf stralen en poedercoaten in Sint-Maartensdijk en Hoogvliet</title>
-<meta name="description" content="Bij Easyblast straal en poedercoat je zelf, in onze werkplaatsen in Sint-Maartensdijk en Hoogvliet. Liever uitbesteden of mobiel laten stralen op locatie? Dat doen we ook, voor particulieren en bedrijven.">
+<title>Easyblast | Stralen en poedercoaten voor particulieren en bedrijven</title>
+<meta name="description" content="Stralen en poedercoaten voor particulieren en bedrijven, sinds 2014. In onze werkplaatsen in Sint-Maartensdijk en Hoogvliet straal en poedercoat je zelf of doen wij het voor je. Bedrijven kunnen ons ook op locatie laten stralen.">
 <meta name="theme-color" content="#2E2F85">
 <meta name="robots" content="noindex, nofollow"><!-- testversie: niet in Google tonen. Weghalen bij de echte livegang. -->
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -187,26 +187,34 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 /* ---------- Home: hero ---------- */
 .hero{position:relative;overflow:hidden;overflow:clip;isolation:isolate;padding-block:clamp(3rem,2rem + 4.5vw,7rem)}
 .hero__burst{position:absolute;z-index:-1;right:-10%;top:-28%;width:min(72vw,1040px);aspect-ratio:1;background:var(--indigo);-webkit-mask:var(--burst) center/contain no-repeat;mask:var(--burst) center/contain no-repeat;opacity:.5;pointer-events:none}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,5.5rem);align-items:center}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(2.5rem,5vw,5.5rem);align-items:center}
 .hero .lead{margin-top:1.75rem;max-width:44ch}
 .hero__status{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line-dark);font-size:.92rem}
 .hero__status .status{margin:0}
-.mosaic{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(440px,44vw,640px)}
-.mosaic .ph{border-radius:var(--r);background:var(--navy-2)}
-.mosaic .ph:first-child{grid-row:1 / 3}
-.mosaic figcaption{left:.9rem;bottom:.9rem}
+/* De keuze particulier of zakelijk staat in de hero: twee even grote kaarten */
+.routes.hero__routes{height:clamp(460px,44vw,640px);gap:12px}
+.hero__routes .route{min-height:0;border-radius:var(--r)}
+.hero__routes .route__body{padding:clamp(1.25rem,.8rem + 1.2vw,2rem)}
+.hero__routes .t-card{font-size:clamp(1.9rem,1.3rem + 1.6vw,2.75rem)}
+.hero__routes .route p{font-size:.98rem;line-height:1.5}
+.hero__routes .route__cta{margin-top:1.25rem}
 @media (max-width:920px){
   .hero__grid{grid-template-columns:1fr}
-  .mosaic{height:auto;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:8px}
-  .mosaic .ph{border-radius:16px}
-  .mosaic .ph:first-child{aspect-ratio:4/5}
-  .mosaic .ph:nth-child(n+2){min-height:0}
-  .mosaic .ph:nth-child(n+2) img{position:absolute;inset:0}
-  .mosaic figcaption{left:.6rem;bottom:.6rem;font-size:.75rem}
+  .routes.hero__routes{height:auto}
+  .hero__routes .route{min-height:440px}
+}
+@media (max-width:760px){
+  .routes.hero__routes{grid-template-columns:1fr 1fr;gap:8px}
+  .hero__routes .route{min-height:400px;border-radius:16px}
+}
+@media (max-width:600px){
+  .routes.hero__routes{grid-template-columns:1fr}
+  .hero__routes .route{min-height:340px}
 }
 
 /* ---------- Feiten: bento-strook direct onder de hero ---------- */
 .hero + .wrap{width:auto;margin-inline:var(--inset)}
+.hero + .wrap + .sec--mist{margin-top:clamp(2rem,1rem + 3vw,4.5rem)}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--inset)}
 .fact{background:var(--mist);border-radius:var(--r-lg);padding:clamp(1.4rem,1rem + 1.2vw,2.25rem)}
 .fact strong{display:block;font-size:clamp(1.35rem,1.1rem + .7vw,1.85rem);font-weight:840;font-style:italic;font-stretch:86%;letter-spacing:-.02em;line-height:1.05;margin-bottom:.55rem}
@@ -311,11 +319,6 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .dark .tag{color:var(--peri)}
 .dark .tag::before{box-shadow:0 0 0 4px rgba(169,171,255,.16)}
 
-/* RAL-kleuren */
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
-.chip{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .95rem .4rem .45rem;border-radius:999px;font-size:.88rem;font-weight:620;background:var(--mist);font-variant-numeric:tabular-nums}
-.chip i{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
-
 /* ---------- Reviews ---------- */
 .reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .review{margin:0;padding:clamp(1.6rem,2.6vw,2.4rem);border-radius:var(--r-lg);background:var(--mist);display:flex;flex-direction:column;gap:1.5rem}
@@ -405,6 +408,10 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .refs{margin-top:2.75rem;padding-top:2rem;border-top:1px solid var(--line)}
 .refs h3{font-size:.95rem;color:var(--muted);font-weight:620;margin-bottom:1rem}
 .refs ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 2.25rem;font-size:clamp(1.4rem,1rem + 1vw,1.9rem);font-weight:840;font-style:italic;font-stretch:86%;letter-spacing:-.02em;color:var(--indigo)}
+.dark .refs{border-top-color:var(--line-dark)}
+.dark .refs h3{color:var(--on-dark-muted)}
+.dark .refs ul{color:var(--peri)}
+.biz__list{margin:1.75rem 0 2.25rem}
 
 /* ---------- Services ---------- */
 .svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(3rem,5vw,5rem);border-top:1px solid var(--line)}
@@ -548,22 +555,31 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="hero__burst" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div>
-        <h1 class="display t-hero" id="home-title">Zelf stralen en poedercoaten.</h1>
-        <p class="lead">In onze werkplaatsen in Sint-Maartensdijk en Hoogvliet straal je zelf roest, verf en vernis van je onderdelen en geef je ze een nieuwe laag in elke RAL-kleur. Liever uitbesteden of op locatie laten stralen? Dat doen we ook, voor particulieren en bedrijven.</p>
-        <div class="actions">
-          <a class="btn btn--white" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Afspraak inplannen<span class="sr-only"> (opent in nieuw tabblad)</span></a>
-          <a class="btn btn--line" href="#/home/zo-werkt-het">Zo werkt het</a>
-        </div>
+        <h1 class="display t-hero" id="home-title">Stralen en poedercoaten.</h1>
+        <p class="lead">Voor particulieren en bedrijven, sinds 2014. In onze werkplaatsen in Sint-Maartensdijk en Hoogvliet straal en poedercoat je zelf of doen wij het voor je. Bedrijven kunnen ons ook op locatie laten stralen.</p>
         <div class="hero__status">
           <p class="status" data-status="smd" data-prefix="Sint-Maartensdijk: "></p>
           <p class="status" data-status="hgv" data-prefix="Hoogvliet: "></p>
         </div>
       </div>
-      <div class="mosaic">
-        <figure class="ph"><img src="img/hero-coaten.webp" alt="Poedercoaten: groene onderdelen worden in de cabine gespoten" width="1440" height="1800"><figcaption>Poedercoaten</figcaption></figure>
-        <figure class="ph"><img src="img/straalkast.webp" alt="Een klant aan het werk bij een straalkast" width="1119" height="1400"><figcaption>Zelf stralen</figcaption></figure>
-        <figure class="ph"><img src="img/veer-rood.webp" alt="Een veer, gepoedercoat in rood" width="1050" height="1400"><figcaption>Elke RAL-kleur</figcaption></figure>
-      </div>
+      <nav class="routes hero__routes" aria-label="Kies particulier of zakelijk">
+        <a class="route" href="#/particulier">
+          <img src="img/straalkast.webp" alt="" width="1119" height="1400">
+          <div class="route__body">
+            <h2 class="display t-card">Particulier</h2>
+            <p>Zelf stralen en poedercoaten in onze werkplaats of het werk aan ons overlaten.</p>
+            <span class="route__cta">Voor particulieren</span>
+          </div>
+        </a>
+        <a class="route" href="#/zakelijk">
+          <img src="img/mobiel.webp" alt="" width="1440" height="1080">
+          <div class="route__body">
+            <h2 class="display t-card">Zakelijk</h2>
+            <p>Uitbesteden in onze werkplaats of mobiel stralen bij u op locatie.</p>
+            <span class="route__cta">Voor bedrijven</span>
+          </div>
+        </a>
+      </nav>
     </div>
   </section>
 
@@ -571,37 +587,10 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="facts">
       <div class="fact"><strong>Sinds 2014</strong><span>Stralen en poedercoaten vanuit Sint-Maartensdijk</span></div>
       <div class="fact"><strong>Uniek in Nederland</strong><span>Zelfservice met begeleiding en advies</span></div>
-      <div class="fact"><strong>Alle RAL-kleuren</strong><span>Een duurzame laag in de kleur die jij wilt</span></div>
       <div class="fact"><strong>Ook op locatie</strong><span>Mobiel stralen voor bedrijven</span></div>
+      <div class="fact"><strong>Ruim 200 kleuren</strong><span>Op voorraad, voor een duurzame laag in de kleur die jij wilt</span></div>
     </div>
   </div>
-
-  <section class="sec" aria-labelledby="routes-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="display t-sec" id="routes-title">Zelf doen of laten doen.</h2>
-        <p>Je kunt bij ons zelf aan de slag, of je laat het werk aan ons over. Voor particulieren en voor bedrijven, klein of groot.</p>
-      </div>
-      <div class="routes">
-        <a class="route" href="#/particulier">
-          <img src="img/straalkasten.webp" alt="" loading="lazy" width="1050" height="1400">
-          <div class="route__body">
-            <h3 class="display t-card">Particulier</h3>
-            <p>Je auto- of motoronderdelen, velgen, een chassis of het tuinhek. Je werkt zelf in onze straalkasten en straalcabines, of wij doen het voor je.</p>
-            <span class="route__cta">Zelfservice voor particulieren</span>
-          </div>
-        </a>
-        <a class="route" href="#/zakelijk">
-          <img src="img/mobiel.webp" alt="" loading="lazy" width="1440" height="1080">
-          <div class="route__body">
-            <h3 class="display t-card">Zakelijk</h3>
-            <p>Kleine en grote projecten in onze werkplaats, of mobiel stralen bij u op locatie. Droog of nat, ook in ATEX-zones.</p>
-            <span class="route__cta">Zakelijke diensten</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <section class="sec sec--mist" id="zo-werkt-het" aria-labelledby="story-title">
     <div class="wrap">
@@ -631,21 +620,63 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
             <figure class="ph story__inline"><img src="img/straalkasten-blauw.webp" alt="Een rij straalkasten die klaarstaan voor gebruik" loading="lazy" width="1118" height="1400"></figure>
             <span class="story__n" aria-hidden="true">2</span>
             <h3>Klantenpas en iPad</h3>
-            <p>Bij de balie haal je je klantenpas. Op de iPads vul je je gegevens in, en daarna staat de machine voor je klaar.</p>
+            <p>Bij de balie haal je je klantenpas. Op de iPads vul je je gegevens in en daarna is de machine klaar voor gebruik.</p>
           </li>
           <li class="story__step">
             <figure class="ph story__inline"><img src="img/straalkast-binnen.webp" alt="Onderdelen in de straalkast" loading="lazy" width="1050" height="1400"></figure>
             <span class="story__n" aria-hidden="true">3</span>
             <h3>Stralen</h3>
-            <p>In de straalkast haal je roest, verf, vernis en vuil weg. We hebben meerdere straalkasten, met grof grit en met glasparels. Welke het beste past, hangt af van je onderdeel en het resultaat dat je wilt.</p>
+            <p>In de straalkast haal je roest, verf, vernis en vuil weg. We hebben straalkasten met grof straalmiddel en straalkasten met glasparel voor fijn straalwerk. Welke het beste past, hangt af van je onderdeel en het resultaat dat je wilt.</p>
           </li>
           <li class="story__step">
             <figure class="ph story__inline"><img src="img/poederpistool.webp" alt="Het poederpistool in de poedercoatcabine" loading="lazy" width="1118" height="1400"></figure>
             <span class="story__n" aria-hidden="true">4</span>
             <h3>Poedercoaten en uitharden</h3>
-            <p>Is alles kaal? Dan breng je in de cabine de poedercoating aan. In de oven vloeit het poeder uit en hardt het uit tot een egale, duurzame laag. Spuiten kan ook.</p>
+            <p>Is alles kaal? Dan breng je in de cabine de poedercoating aan. In de oven vloeit het poeder uit en hardt het uit tot een egale, duurzame laag.</p>
           </li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" aria-labelledby="biz-title">
+    <div class="wrap split">
+      <div>
+        <span class="tag">Zakelijk</span>
+        <h2 class="display t-sec" id="biz-title">Stralen voor bedrijven, ook op locatie.</h2>
+        <p>Kleine en grote projecten stralen en poedercoaten we in onze eigen werkplaats. Kan uw product niet vervoerd worden? Dan komt onze mobiele straalservice naar u toe.</p>
+        <ul class="ticks biz__list">
+          <li>Droogstralen en natstralen</li>
+          <li>Natstralen geeft nauwelijks stof, dus ook geschikt voor ATEX-zones</li>
+          <li>Het blanke metaal wordt direct geconserveerd</li>
+          <li>Corrosiecategorieën C1 tot en met C5, volgens NEN-EN-ISO 12944</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn--white" href="#/zakelijk">Zakelijke diensten</a>
+          <a class="btn btn--line" href="#/zakelijk/contact-zakelijk">Offerte aanvragen</a>
+        </div>
+        <div class="refs">
+          <h3>Referenties</h3>
+          <ul><li>Arkema Vlissingen</li><li>Coroos Conserven</li><li>DLF</li><li>OBI</li><li>MM Metal Recycling</li></ul>
+        </div>
+      </div>
+      <figure class="ph ph--45"><img src="img/op-locatie.webp" alt="Straalwerk op locatie bij een industriële installatie" loading="lazy" width="1050" height="1400"></figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ral-title">
+    <div class="wrap split">
+      <figure class="ph ph--45"><img src="img/ral-kleuren.webp" alt="Een wand met gepoedercoate kleurstalen" loading="lazy" width="848" height="1072"></figure>
+      <div>
+        <span class="tag">Poedercoaten</span>
+        <h2 class="display t-sec" id="ral-title">Ruim 200 kleuren op voorraad. Duurzaam en krasvast.</h2>
+        <p class="lead" style="margin-top:0">Met poedercoaten geef je je onderdeel een beschermlaag in precies de kleur die je wilt, met een milieuvriendelijk proces.</p>
+        <ul class="ticks" style="margin-top:1.75rem">
+          <li>Een mooie, egale afwerking</li>
+          <li>Hoge krasvastheid</li>
+          <li>Nul of bijna nul vluchtige organische stoffen</li>
+          <li>Overgebleven poeder kan worden hergebruikt</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -670,32 +701,6 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="ral-title">
-    <div class="wrap split">
-      <figure class="ph ph--45"><img src="img/ral-kleuren.webp" alt="Een wand met gepoedercoate kleurstalen" loading="lazy" width="848" height="1072"></figure>
-      <div>
-        <span class="tag">Poedercoaten</span>
-        <h2 class="display t-sec" id="ral-title">Elke RAL-kleur. Duurzaam en krasvast.</h2>
-        <p class="lead" style="margin-top:0">Met poedercoaten geef je je onderdeel een beschermlaag in precies de kleur die je wilt, met een milieuvriendelijk proces.</p>
-        <ul class="ticks" style="margin-top:1.75rem">
-          <li>Een mooie, egale afwerking</li>
-          <li>Hoge krasvastheid</li>
-          <li>Leverbaar in alle RAL-kleuren</li>
-          <li>Nul of bijna nul vluchtige organische stoffen</li>
-          <li>Overgebleven poeder kan worden hergebruikt</li>
-        </ul>
-        <div class="chips" aria-label="Voorbeelden van RAL-kleuren">
-          <span class="chip"><i style="--c:#293133"></i>RAL 7016</span>
-          <span class="chip"><i style="--c:#0E0E10"></i>RAL 9005</span>
-          <span class="chip"><i style="--c:#F1EDE1"></i>RAL 9010</span>
-          <span class="chip"><i style="--c:#BB1E10"></i>RAL 3020</span>
-          <span class="chip"><i style="--c:#2874B2"></i>RAL 5015</span>
-          <span class="chip"><i style="--c:#0F4336"></i>RAL 6005</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec sec--mist" aria-labelledby="about-title">
     <div class="wrap split split--flip">
       <div class="duo">
@@ -704,7 +709,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       </div>
       <div>
         <h2 class="display t-sec" id="about-title">Sinds 2014 op Tholen.</h2>
-        <p>Easyblast straalt en poedercoat sinds 2014 vanuit Sint-Maartensdijk, op het eiland Tholen. Ons zelfservice-concept is uniek in Nederland. In de loop der jaren breidden we de werkplaats uit met straalkasten, straalcabines en nieuwe, moderne oplossingen. In 2026 kwam daar onze tweede vestiging in Hoogvliet bij.</p>
+        <p>Easyblast straalt en poedercoat sinds 2014 voor particulieren en bedrijven, vanuit Sint-Maartensdijk op het eiland Tholen. Ons zelfservice-concept is uniek in Nederland. In de loop der jaren breidden we de werkplaats uit met straalkasten, straalcabines en nieuwe, moderne oplossingen. In 2026 kwam daar onze tweede vestiging in Hoogvliet bij.</p>
         <p>Naast de werkplaats is er een gezellige koffiebar voor zelfservice-klanten en voor motor-, brommer- en oldtimerclubs. Kom gerust vrijblijvend kijken.</p>
         <div class="actions"><a class="btn btn--primary" href="#/over-ons">Meer over Easyblast</a></div>
       </div>
@@ -722,7 +727,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="wrap">
       <div class="sec-head">
         <h2 class="display t-sec" id="loc-title">Twee locaties.</h2>
-        <p>Je vindt ons in Sint-Maartensdijk en in Hoogvliet. Plan je bezoek vooraf online in.</p>
+        <p>Je vindt ons in Sint-Maartensdijk en in Hoogvliet. Kom je zelf stralen of poedercoaten? Plan je bezoek dan vooraf online in.</p>
       </div>
       <div class="locs">
         <article class="loc">
@@ -753,8 +758,8 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="wrap">
       <div class="cta">
         <h2 class="display" id="cta-home">Plan je klus in.</h2>
-        <p>Bekijk de beschikbare data en kies een moment dat je uitkomt. In ongeveer een minuut geregeld.</p>
-        <div class="actions"><a class="btn btn--white" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Afspraak inplannen</a><a class="btn btn--line" href="tel:+31657564163"><svg aria-hidden="true"><use href="#i-phone"/></svg>06-57564163</a></div>
+        <p>Zelf aan de slag? Kies een moment in de online agenda. Wilt u het werk uitbesteden? Vraag dan een offerte aan.</p>
+        <div class="actions"><a class="btn btn--white" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Afspraak inplannen</a><a class="btn btn--line" href="#/contact">Offerte aanvragen</a></div>
       </div>
     </div>
   </section>
@@ -790,7 +795,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       <div>
         <span class="tag">Stap 1</span>
         <h2 class="display t-sec" id="p-straal">Zand- en glasparelstralen.</h2>
-        <p>Met zandstralen maak je metalen voorwerpen snel en eenvoudig schoon. Vooral roest en verf krijg je er zo af. Bij Easyblast doe je dat zelf, in een van onze straalkasten: met grof grit of met glasparels.</p>
+        <p>Met zandstralen maak je metalen voorwerpen snel en eenvoudig schoon. Vooral roest en verf krijg je er zo af. Bij Easyblast doe je dat zelf in een van onze straalkasten, met grof straalmiddel of met glasparel voor fijn straalwerk.</p>
         <div class="lists">
           <div>
             <h3>Waarom zandstralen?</h3>
@@ -814,8 +819,8 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
           <ol>
             <li>Haal een klantenpas bij de balie.</li>
             <li>Vul je gegevens in op de iPads.</li>
-            <li>De machine staat klaar voor gebruik.</li>
-            <li>Is alles eraf? Ga door naar stap 2: poedercoaten of spuiten. Dat kan ook bij ons.</li>
+            <li>Daarna is de machine klaar voor gebruik.</li>
+            <li>Is alles eraf? Ga door naar stap 2: poedercoaten. Dat kan ook bij ons.</li>
           </ol>
         </div>
       </div>
@@ -832,14 +837,14 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       <div>
         <span class="tag">Stap 2</span>
         <h2 class="display t-sec" id="p-coat">Poedercoaten.</h2>
-        <p>Met poedercoaten geef je een voorwerp een beschermlaag in de kleur die jij wilt, met een duurzaam en milieuvriendelijk proces. In de poedercoatcabine spuit je het poeder met perslucht op het voorwerp. Daarna gaat het de oven in, waar het poeder uitvloeit en uithardt. Is het afgekoeld, dan is het klaar.</p>
+        <p>Met poedercoaten geef je een voorwerp een beschermlaag in de kleur die jij wilt, met een duurzaam en milieuvriendelijk proces. In de poedercoatcabine breng je het poeder aan op het voorwerp. Daarna gaat het de oven in, waar het poeder uitvloeit en uithardt. Is het afgekoeld, dan is het klaar.</p>
         <div class="lists">
           <div>
             <h3>Waarom poedercoaten?</h3>
             <ul class="ticks">
               <li>Een mooie afwerking</li>
               <li>Hoge krasvastheid</li>
-              <li>Leverbaar in alle RAL-kleuren</li>
+              <li>Ruim 200 kleuren op voorraad</li>
               <li>Nul of bijna nul vluchtige organische stoffen</li>
               <li>Overgebleven poeder kan worden hergebruikt</li>
             </ul>
@@ -859,7 +864,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
           <ol>
             <li>Haal een klantenpas bij de balie.</li>
             <li>Vul je gegevens in op de iPads.</li>
-            <li>De machine staat klaar voor gebruik.</li>
+            <li>Daarna is de machine klaar voor gebruik.</li>
           </ol>
         </div>
       </div>
@@ -911,7 +916,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       <div class="bleed__content">
         <p class="crumbs" style="color:rgba(255,255,255,.75)"><a href="#/">Home</a> / Zakelijk</p>
         <h1 class="display t-page">Stralen, industrieel spuiten en poedercoaten.</h1>
-        <p class="lead">Easyblast is een professioneel straalbedrijf voor zakelijke en particuliere klanten. We leveren hoogwaardige kwaliteit, voor grote en kleine producten, in onze werkplaats of bij u op locatie.</p>
+        <p class="lead">Easyblast is een professioneel straalbedrijf voor zakelijke klanten. We leveren hoogwaardige kwaliteit, voor grote en kleine producten, in onze werkplaats of bij u op locatie.</p>
         <ul class="values" aria-label="Waar u op kunt rekenen">
           <li>Deskundigheid</li>
           <li>Flexibiliteit</li>
@@ -924,7 +929,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       </div>
       <ul class="jump jump--3">
         <li><a href="#/zakelijk/zakelijk-stralen"><strong>Zand- en glasparelstralen</strong><span>In onze werkplaats of bij u</span></a></li>
-        <li><a href="#/zakelijk/zakelijk-coaten"><strong>Poedercoaten</strong><span>Elke RAL-kleur, voor elk object</span></a></li>
+        <li><a href="#/zakelijk/zakelijk-coaten"><strong>Poedercoaten</strong><span>Ruim 200 kleuren op voorraad</span></a></li>
         <li><a href="#/zakelijk/mobiel-stralen"><strong>Mobiele straalwerkzaamheden</strong><span>Droog- en natstralen op locatie</span></a></li>
       </ul>
     </div>
@@ -935,7 +940,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       <div>
         <span class="tag">Mobiele straalservice</span>
         <h2 class="display t-sec" id="z-mobiel">Mobiel stralen: wij komen naar u toe.</h2>
-        <p>Onze medewerkers voeren het straalwerk uit op uw locatie. Denk aan machines, transportsystemen, constructiewerk en leidingen, van groot tot klein. We hebben jarenlange ervaring in veel verschillende branches.</p>
+        <p>Onze medewerkers voeren het straalwerk uit op uw locatie. Handig als uw product niet vervoerd kan worden. Denk aan machines, transportsystemen, constructiewerk en leidingen, van groot tot klein. We hebben jarenlange ervaring in veel verschillende branches.</p>
         <table class="spec">
           <caption class="sr-only">Mobiel stralen in het kort</caption>
           <tbody>
@@ -948,7 +953,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
         <a class="btn btn--primary" href="#/zakelijk/contact-zakelijk">Neem contact met ons op</a>
         <div class="refs">
           <h3>Referenties</h3>
-          <ul><li>Arkema Vlissingen</li><li>Coroos Conserven</li><li>DLF</li></ul>
+          <ul><li>Arkema Vlissingen</li><li>Coroos Conserven</li><li>DLF</li><li>OBI</li><li>MM Metal Recycling</li></ul>
         </div>
       </div>
       <figure class="ph ph--34"><img src="img/op-locatie.webp" alt="Straalwerk op locatie bij een industriële installatie" loading="lazy" width="1050" height="1400"></figure>
@@ -987,14 +992,14 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="wrap split">
       <div>
         <h2 class="display t-sec" id="z-coat">Poedercoaten voor bedrijven.</h2>
-        <p>Poedercoaten, ook wel poederlakken genoemd, geeft uw product een beschermlaag in elke gewenste RAL-kleur. In de cabine wordt het poeder met perslucht op het gestraalde object gespoten. In de oven vloeit het poeder uit en hardt het uit. Na afkoeling is het klaar.</p>
+        <p>Poedercoaten, ook wel poederlakken genoemd, geeft uw product een beschermlaag in de kleur die u wilt: we hebben ruim 200 kleuren op voorraad. In de cabine wordt het poeder op het gestraalde object aangebracht. In de oven vloeit het poeder uit en hardt het uit. Na afkoeling is het klaar.</p>
         <div class="lists">
           <div>
             <h3>Voordelen</h3>
             <ul class="ticks">
               <li>Een nette afwerking</li>
               <li>Hoge krasvastheid</li>
-              <li>Leverbaar in alle RAL-kleuren</li>
+              <li>Ruim 200 kleuren op voorraad</li>
               <li>Nul of bijna nul vluchtige organische stoffen</li>
               <li>Overgebleven poeder kan worden hergebruikt</li>
             </ul>
@@ -1030,7 +1035,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="wrap">
       <p class="crumbs"><a href="#/">Home</a> / Services</p>
       <h1 class="display t-page">Onze services.</h1>
-      <p class="lead">Stralen en poedercoaten voor particulieren en bedrijven. Doe het zelf in onze werkplaats, besteed het aan ons uit, of laat ons bij u op locatie stralen.</p>
+      <p class="lead">Stralen en poedercoaten voor particulieren en bedrijven. Doe het zelf in onze werkplaats of besteed het aan ons uit. Voor bedrijven stralen we ook op locatie.</p>
       <ul class="jump jump--3">
         <li><a href="#/services/s-particulier"><strong>Particulier stralen en poedercoaten</strong><span>Zelfservice of uitbesteden</span></a></li>
         <li><a href="#/services/s-zakelijk"><strong>Zakelijk stralen en poedercoaten</strong><span>Kleine en grote projecten</span></a></li>
@@ -1086,7 +1091,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="wrap">
       <div class="cta">
         <h2 class="display" id="s-prijs">Wat kost het?</h2>
-        <p>Ieder product is anders. Daarom werken we niet met standaardprijzen, maar met een offerte op maat.</p>
+        <p>De prijzen voor de zelfservice vind je binnenkort in de online agenda. Wilt u het uitbesteden tegen een vaste prijs? Vraag dan een offerte aan.</p>
         <div class="actions"><a class="btn btn--white" href="#/services/contact-services">Offerte aanvragen</a><a class="btn btn--line" href="tel:+31657564163"><svg aria-hidden="true"><use href="#i-phone"/></svg>06-57564163</a></div>
       </div>
     </div>
@@ -1126,9 +1131,9 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
         <h2 class="display t-sec" id="o-wie">Wie zijn wij.</h2>
         <p>Easyblast is sinds 2014 actief in stralen en poedercoaten en gevestigd in Sint-Maartensdijk, op het eiland Tholen. Onze dienstverlening is uniek in Nederland. Door de jaren heen hebben we veel ervaring opgedaan en diverse projecten opgeleverd, en hebben we de werkplaats uitgebreid met straalkasten, straalcabines en nieuwe, moderne oplossingen.</p>
         <h3 style="margin:2.25rem 0 .6rem">Wat we doen</h3>
-        <p>We bieden al onze diensten aan particulieren en bedrijven. Als particulier ga je zelf aan de slag in de werkplaats, of laat je het werk door ons uitvoeren. Bedrijven kunnen werk uitbesteden, maar ook onze mobiele straaldienst inschakelen, die klein en groot straalwerk op locatie uitvoert.</p>
+        <p>We werken voor particulieren en voor bedrijven. Als particulier ga je zelf aan de slag in de werkplaats, of laat je het werk door ons uitvoeren. Bedrijven kunnen werk uitbesteden, maar ook onze mobiele straaldienst inschakelen, die klein en groot straalwerk op locatie uitvoert.</p>
         <h3 style="margin:2.25rem 0 .6rem">Prijzen</h3>
-        <p>Ieder product is uniek. Daarom werken we niet met standaardprijzen, maar met offertes op maat.</p>
+        <p>De prijzen voor de zelfservice vind je binnenkort in de online agenda. Wilt u het uitbesteden tegen een vaste prijs? Vraag dan een offerte aan.</p>
         <h3 style="margin:2.25rem 0 .6rem">De koffiebar</h3>
         <p>Naast de werkplaats is er een gezellige koffiebar voor zelfservice-klanten en voor motor-, brommer- en oldtimerclubs.</p>
         <div class="actions">
@@ -1324,7 +1329,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
   var EMAIL = "info@easyblast.nl";
 
   var TITLES = {
-    "home": "Easyblast | Zelf stralen en poedercoaten in Sint-Maartensdijk en Hoogvliet",
+    "home": "Easyblast | Stralen en poedercoaten voor particulieren en bedrijven",
     "particulier": "Particulier | Easyblast",
     "zakelijk": "Zakelijk en mobiel stralen | Easyblast",
     "services": "Services | Easyblast",
