@@ -352,6 +352,11 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .hours div:first-child{border-top:1px solid var(--line)}
 .hours dt{font-weight:620}
 .hours dd{margin:0;font-variant-numeric:tabular-nums;color:var(--muted)}
+/* Gesloten dagen en afwijkende tijden uit de online agenda */
+.hours-note{margin:-.5rem 0 1.5rem;padding:.8rem 1rem;border-radius:14px;background:var(--indigo-050);font-size:.92rem;line-height:1.5}
+.hours-note p{margin:0}
+.hours-note p + p{margin-top:.2rem}
+.hours-note strong{font-weight:680;color:var(--indigo)}
 .loc__links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
 /* Foto van het pand als link naar Google Maps (geen ingebouwde kaart: die plaatst cookies) */
 .loc__map{position:relative;display:block;border-radius:calc(var(--r-lg) - 8px);text-decoration:none}
@@ -757,7 +762,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
             <div class="loc__top"><h3>Sint-Maartensdijk</h3><span class="badge">Sinds 2014</span></div>
             <address>Pluimpotweg 54, 4695 RS Sint-Maartensdijk</address>
             <p class="status" data-status="smd"></p>
-            <dl class="hours"><div><dt>Dinsdag</dt><dd>18:00 – 21:00</dd></div><div><dt>Zaterdag</dt><dd>09:00 – 16:00</dd></div></dl>
+            <dl class="hours" data-hours="smd"><div><dt>Dinsdag</dt><dd>18:00 – 21:00</dd></div><div><dt>Zaterdag</dt><dd>09:00 – 16:00</dd></div></dl>
             <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pluimpotweg%2054%2C%204695%20RS%20Sint-Maartensdijk" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
           </div>
         </article>
@@ -767,7 +772,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
             <div class="loc__top"><h3>Hoogvliet</h3><span class="badge">Nieuw in 2026</span></div>
             <address>Oudelandseweg 9, 3194 AR Hoogvliet</address>
             <p class="status" data-status="hgv"></p>
-            <dl class="hours"><div><dt>Woensdag</dt><dd>07:30 – 15:30</dd></div></dl>
+            <dl class="hours" data-hours="hgv"><div><dt>Woensdag</dt><dd>07:30 – 15:30</dd></div></dl>
             <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oudelandseweg%209%2C%203194%20AR%20Hoogvliet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
           </div>
         </article>
@@ -1270,7 +1275,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
             <div class="loc__top"><h3>Sint-Maartensdijk</h3><span class="badge">Sinds 2014</span></div>
             <address>Pluimpotweg 54, 4695 RS Sint-Maartensdijk</address>
             <p class="status" data-status="smd"></p>
-            <dl class="hours"><div><dt>Dinsdag</dt><dd>18:00 – 21:00</dd></div><div><dt>Zaterdag</dt><dd>09:00 – 16:00</dd></div></dl>
+            <dl class="hours" data-hours="smd"><div><dt>Dinsdag</dt><dd>18:00 – 21:00</dd></div><div><dt>Zaterdag</dt><dd>09:00 – 16:00</dd></div></dl>
             <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pluimpotweg%2054%2C%204695%20RS%20Sint-Maartensdijk" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
           </div>
         </article>
@@ -1283,7 +1288,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
             <div class="loc__top"><h3>Hoogvliet</h3><span class="badge">Nieuw in 2026</span></div>
             <address>Oudelandseweg 9, 3194 AR Hoogvliet</address>
             <p class="status" data-status="hgv"></p>
-            <dl class="hours"><div><dt>Woensdag</dt><dd>07:30 – 15:30</dd></div></dl>
+            <dl class="hours" data-hours="hgv"><div><dt>Woensdag</dt><dd>07:30 – 15:30</dd></div></dl>
             <div class="loc__links"><a class="btn btn--primary btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oudelandseweg%209%2C%203194%20AR%20Hoogvliet" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Route plannen</a><a class="btn btn--line btn--sm" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Afspraak inplannen</a></div>
           </div>
         </article>
@@ -1383,7 +1388,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
       <p>We verkopen je gegevens nooit. We delen ze alleen met bedrijven die we nodig hebben om onze diensten te leveren:</p>
       <ul class="legal__list">
         <li><strong>Google reCAPTCHA</strong> controleert of het contactformulier door een mens wordt ingevuld en niet door een spamprogramma. Meer hierover lees je bij <a href="#/privacy/p-cookies">Cookies</a>.</li>
-        <li><strong>Railway</strong> (Railway Corporation, Verenigde Staten) host ons boekingssysteem. Dat systeem beheren we zelf. Railway bewaart de gegevens van je afspraak op zijn servers.</li>
+        <li><strong>Railway</strong> (Railway Corporation, Verenigde Staten) host ons boekingssysteem. Dat systeem beheren we zelf. Railway bewaart de gegevens van je afspraak op zijn servers. Ook de openingstijden en gesloten dagen op deze website komen uit dat systeem.</li>
         <li><strong>Strato</strong> (Strato AG, Duitsland) host onze website en zorgt dat die online staat.</li>
       </ul>
       <p>Verder geven we gegevens alleen door als de wet ons dat verplicht, bijvoorbeeld aan de Belastingdienst.</p>
@@ -1393,6 +1398,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
 
       <h2 id="p-cookies">Cookies</h2>
       <p>Onze website plaatst zelf geen cookies. We gebruiken geen bezoekersstatistieken en geen advertentiecookies. Het lettertype en de foto's staan op de website zelf. Je browser maakt daarvoor dus geen contact met andere bedrijven.</p>
+      <p>De actuele openingstijden en gesloten dagen haalt de website op uit onze online agenda bij Railway. Railway ziet daarbij je IP-adres, zoals bij elk websitebezoek. Er worden geen cookies geplaatst en we sturen geen andere gegevens mee.</p>
       <p>Alleen als je het contactformulier gaat invullen, laden we Google reCAPTCHA. Dat is nodig om spam tegen te houden. Google gebruikt daarbij onder meer je IP-adres en gegevens over je browser. Ook kan Google cookies plaatsen. Daarvoor gelden het <a href="https://policies.google.com/privacy?hl=nl" target="_blank" rel="noopener">privacybeleid<span class="sr-only"> (opent in nieuw tabblad)</span></a> en de <a href="https://policies.google.com/terms?hl=nl" target="_blank" rel="noopener">voorwaarden<span class="sr-only"> (opent in nieuw tabblad)</span></a> van Google.</p>
       <p>Klik je op een link naar Google Maps, Instagram of Facebook? Dan ga je naar de website van dat bedrijf en gelden hun eigen privacyregels.</p>
 
@@ -1555,12 +1561,15 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
     "privacy": "Privacyverklaring | Easyblast"
   };
 
-  /* Openingstijden voor de open/dicht-melding (minuten na middernacht; 0 = zondag).
-     De locatiekaarten zelf staan in de HTML: pas tijden daar ook aan. */
+  /* Openingstijden (minuten na middernacht; 0 = zondag).
+     De echte tijden en gesloten dagen komen automatisch uit de online agenda
+     (zie "Openingstijden uit de online agenda" verderop). Wat hier en in de HTML
+     staat, is alleen de reserve voor als de agenda even niet bereikbaar is. */
   var LOCATIONS = [
-    { key:"smd", open:{2:[[1080,1260]],6:[[540,960]]} },   /* di 18:00-21:00, za 09:00-16:00 */
-    { key:"hgv", open:{3:[[450,930]]} }                    /* wo 07:30-15:30 */
+    { key:"smd", match:/maartensdijk/i, open:{2:[[1080,1260]],6:[[540,960]]}, extra:{} },   /* di 18:00-21:00, za 09:00-16:00 */
+    { key:"hgv", match:/hoogvliet/i,    open:{3:[[450,930]]}, extra:{} }                    /* wo 07:30-15:30 */
   ];
+  var LOOKAHEAD = 21;   /* zoveel dagen vooruit zoeken naar gesloten dagen en afwijkende tijden */
 
   /* Reviews van Google (Easyblast Sint-Maartensdijk). Tekst zoals de klant die op Google schreef.
      Houd het aantal op 5 of 8: dan sluit het raster netjes. */
@@ -1601,20 +1610,30 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
 
   /* ---------- Open of gesloten (Nederlandse tijd) ---------- */
   var DAYS = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
+  var MONTHS = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
   function nlNow(){
-    var parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Amsterdam",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    var parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
     var o = {}; parts.forEach(function(p){ o[p.type] = p.value; });
-    return { d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday), m:parseInt(o.hour,10)*60 + parseInt(o.minute,10) };
+    return { y:+o.year, mo:+o.month, day:+o.day, m:parseInt(o.hour,10)*60 + parseInt(o.minute,10) };
+  }
+  /* De dag k dagen na vandaag (Nederlandse tijd): weekdag, datum "2026-12-26" en "26 december" */
+  function dayAhead(now, k){
+    var t = new Date(Date.UTC(now.y, now.mo - 1, now.day + k));
+    return { dow:t.getUTCDay(), ymd:t.toISOString().slice(0,10), label:t.getUTCDate() + " " + MONTHS[t.getUTCMonth()] };
   }
   function hm(m){ var h=Math.floor(m/60), mm=m%60; return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm; }
+  function toMin(t){ var p=String(t).split(":"); return parseInt(p[0],10)*60 + parseInt(p[1],10); }
+  /* Openingstijden op een bepaalde dag: een afwijking uit de agenda gaat voor de vaste tijden */
+  function slotsOn(loc, day){ return loc.extra.hasOwnProperty(day.ymd) ? loc.extra[day.ymd] : (loc.open[day.dow] || []); }
   function statusFor(loc){
-    var now = nlNow(), today = loc.open[now.d] || [];
+    var now = nlNow(), today = slotsOn(loc, dayAhead(now, 0));
     for (var i=0;i<today.length;i++){ if (now.m >= today[i][0] && now.m < today[i][1]) return { open:true, text:"nu geopend, tot " + hm(today[i][1]) }; }
-    for (var k=0;k<8;k++){
-      var dd=(now.d+k)%7, slots=loc.open[dd]||[];
+    for (var k=0;k<=LOOKAHEAD+7;k++){
+      var day = dayAhead(now, k), slots = slotsOn(loc, day);
       for (var j=0;j<slots.length;j++){
         if (k===0 && slots[j][0] <= now.m) continue;
-        return { open:false, text:"gesloten, weer open " + (k===0?"vandaag":k===1?"morgen":DAYS[dd]) + " om " + hm(slots[j][0]) };
+        var when = k===0 ? "vandaag" : k===1 ? "morgen" : k<7 ? DAYS[day.dow] : DAYS[day.dow] + " " + day.label;
+        return { open:false, text:"gesloten, weer open " + when + " om " + hm(slots[j][0]) };
       }
     }
     return { open:false, text:"" };
@@ -1631,6 +1650,78 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
     });
   }
   try { paintStatus(); setInterval(paintStatus, 60000); } catch(e) {}
+
+  /* ---------- Openingstijden uit de online agenda ----------
+     De agenda (BOOK_URL) is de bron. Daaruit komen:
+     - de vaste openingstijden per vestiging (/api/config);
+     - gesloten dagen en afwijkende tijden: voor elke gewone openingsdag in de komende
+       LOOKAHEAD dagen vragen we de agenda welke tijden die dag gelden (/api/availability).
+     Lukt het ophalen niet, dan blijven de tijden uit de HTML en LOCATIONS staan. */
+  var PLAN_API = BOOK_URL.replace(/\/boeken.*$/, "");
+  var WEEK = [1,2,3,4,5,6,0];   /* volgorde in de lijst: maandag eerst */
+  function getJSON(url){
+    return fetch(url, { headers:{ "Accept":"application/json" } }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function slotText(slots){ return slots.map(function(s){ return hm(s[0]) + " – " + hm(s[1]); }).join(", "); }
+  function paintHours(){
+    LOCATIONS.forEach(function(l){
+      var rows = WEEK.filter(function(d){ return (l.open[d] || []).length; }).map(function(d){
+        return '<div><dt>' + cap(DAYS[d]) + '</dt><dd>' + slotText(l.open[d]) + '</dd></div>';
+      }).join("");
+      var now = nlNow(), notes = [];
+      for (var k=0;k<LOOKAHEAD;k++){
+        var day = dayAhead(now, k);
+        if (!l.extra.hasOwnProperty(day.ymd)) continue;
+        var s = l.extra[day.ymd];
+        notes.push(s.length ? cap(DAYS[day.dow]) + " " + day.label + " open van " + hm(s[0][0]) + " tot " + hm(s[s.length-1][1]) + "."
+                            : "Gesloten op " + DAYS[day.dow] + " " + day.label + ".");
+      }
+      document.querySelectorAll('[data-hours="' + l.key + '"]').forEach(function(dl){
+        if (rows) dl.innerHTML = rows;
+        var box = dl.nextElementSibling && dl.nextElementSibling.classList.contains("hours-note") ? dl.nextElementSibling : null;
+        if (!notes.length){ if (box) box.remove(); return; }
+        if (!box){ box = document.createElement("div"); box.className = "hours-note"; dl.insertAdjacentElement("afterend", box); }
+        box.innerHTML = notes.map(function(n, i){ return "<p>" + (i===0 ? "<strong>Let op:</strong> " + esc(n.charAt(0).toLowerCase() + n.slice(1)) : esc(n)) + "</p>"; }).join("");
+      });
+    });
+  }
+  function loadHours(){
+    getJSON(PLAN_API + "/api/config").then(function(cfg){
+      /* Een behandeling om dagtijden mee op te vragen (bij voorkeur een met een vrije duur) */
+      var services = cfg.services || [];
+      var svc = services.filter(function(s){ return s.variable && s.durationOptions && s.durationOptions.length; })[0] || services[0];
+      var hours = cfg.openingHours || {};
+      var asks = [];
+      (cfg.locations || []).forEach(function(cl){
+        var loc = LOCATIONS.filter(function(l){ return l.match.test(cl.name || ""); })[0];
+        var list = hours[cl.id];
+        if (!loc || !list || !list.length) return;
+        var open = {};
+        list.forEach(function(h){ (open[h.weekday] = open[h.weekday] || []).push([toMin(h.open), toMin(h.close)]); });
+        Object.keys(open).forEach(function(d){ open[d].sort(function(a,b){ return a[0]-b[0]; }); });
+        loc.open = open;
+        loc.extra = {};
+        if (!svc) return;
+        var now = nlNow();
+        for (var k=0;k<LOOKAHEAD;k++){
+          (function(day){
+            var normal = open[day.dow];
+            if (!normal) return;
+            var q = "?locationId=" + cl.id + "&serviceId=" + svc.id + "&date=" + day.ymd + (svc.variable ? "&duration=" + svc.durationOptions[0] : "");
+            asks.push(getJSON(PLAN_API + "/api/availability" + q).then(function(r){
+              if (!r || !r.date) return;
+              if (!r.open || !r.close) { loc.extra[day.ymd] = []; return; }   /* gesloten */
+              var o = toMin(r.open), c = toMin(r.close);
+              if (o !== normal[0][0] || c !== normal[normal.length-1][1]) loc.extra[day.ymd] = [[o, c]];   /* afwijkende tijden */
+            }).catch(function(){ /* deze dag niet gelukt: vaste tijden aanhouden */ }));
+          })(dayAhead(now, k));
+        }
+      });
+      paintHours(); paintStatus();
+      return Promise.all(asks);
+    }).then(function(){ paintHours(); paintStatus(); }).catch(function(){ /* agenda niet bereikbaar: reservetijden blijven staan */ });
+  }
+  try { loadHours(); } catch(e) {}
 
   /* ---------- Contactformulier ---------- */
   /* Met FORMSPREE_ID gaat het bericht via Formspree naar het ingestelde e-mailadres.
