@@ -461,6 +461,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 @media (max-width:520px){.form__two{grid-template-columns:1fr}}
 .form .btn{justify-self:start;margin-top:.25rem}
 .form__note{margin:0;font-size:.86rem;color:var(--muted)}
+.form__note a{color:var(--indigo);font-weight:600;text-underline-offset:.2em}
 .form__msg{margin:0;font-weight:620;font-size:.95rem;color:var(--indigo)}
 .form__msg:empty{display:none}
 .form__msg.is-error{color:#B02A20}
@@ -487,6 +488,33 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;border-top:1px solid var(--line-dark);margin-top:4rem;padding-top:1.5rem;font-size:.85rem}
 .footer-bottom p{margin:0}
 .footer-ids{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+
+/* ---------- Privacyverklaring ---------- */
+.t-page--fit{font-size:min(clamp(2.75rem,1.4rem + 4.2vw,5.5rem),calc((100vw - 60px) / 8.1))} /* lang woord: past ook op smalle telefoons */
+.legal > *{max-width:760px}
+.legal h2{font-size:clamp(1.6rem,1.25rem + 1.2vw,2.25rem);font-style:italic;font-weight:830;font-stretch:86%;letter-spacing:-.02em;line-height:1.05;margin:clamp(3rem,2.5rem + 2vw,4.5rem) 0 1rem}
+.legal h3{margin:2rem 0 .5rem}
+.legal a{color:var(--indigo);font-weight:600;text-underline-offset:.2em}
+.legal__short{background:var(--indigo-050);border-radius:var(--r-lg);padding:clamp(1.5rem,1rem + 2vw,2.25rem)}
+.legal .legal__short h2{margin:0;font-size:1.5rem}
+.legal__short .ticks{margin:1.1rem 0 0}
+.legal__short .ticks li:last-child{margin-bottom:0}
+.legal__short .ticks li::before{background-color:#fff}
+.legal__facts{margin:1.5rem 0;display:grid}
+.legal__facts div{display:grid;grid-template-columns:minmax(9rem,12rem) minmax(0,1fr);gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.legal__facts div:first-child{border-top:1px solid var(--line)}
+.legal__facts dt{font-weight:620}
+.legal__facts dd{margin:0;color:var(--muted)}
+@media (max-width:540px){.legal__facts div{grid-template-columns:1fr;gap:0}}
+.legal__use{background:var(--mist);border-radius:var(--r);padding:clamp(1.25rem,1rem + 1.5vw,2rem);margin-top:12px}
+.legal .legal__use h3{margin:0 0 .5rem;font-size:1.3rem}
+.legal__use p{margin-bottom:0}
+.legal__use dl{margin:1.25rem 0 0;display:grid;gap:.9rem}
+.legal__use dt{font-size:.85rem;font-weight:700;color:var(--indigo)}
+.legal__use dd{margin:0}
+.legal__list{padding-left:1.25rem;margin:0 0 1em;display:grid;gap:.5rem}
+.legal__list li::marker{color:var(--indigo)}
+mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4em;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* ---------- Mobiele actiebalk ---------- */
 .mobile-cta{display:none}
@@ -1264,6 +1292,134 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
   </section>
 </div>
 
+<!-- ================================================================= PRIVACY -->
+<div data-page="privacy">
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs"><a href="#/">Home</a> / Privacyverklaring</p>
+      <h1 class="display t-page t-page--fit">Privacyverklaring.</h1>
+      <p class="lead">Hoe Easyblast omgaat met je gegevens. In gewone taal en zo kort mogelijk.</p>
+      <p class="small muted">Laatst bijgewerkt: 19 december 2026</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap legal">
+      <div class="legal__short">
+        <h2>In het kort</h2>
+        <ul class="ticks">
+          <li>We gebruiken je gegevens alleen om je vraag te beantwoorden, je afspraak te regelen en ons werk voor je te doen.</li>
+          <li>We verkopen je gegevens nooit en gebruiken ze niet voor reclame.</li>
+          <li>Onze website plaatst zelf geen cookies en houdt niet bij wat je bekijkt.</li>
+          <li>Je mag altijd vragen welke gegevens we van je hebben en ze laten aanpassen of verwijderen.</li>
+        </ul>
+      </div>
+
+      <h2 id="p-wie">Wie zijn wij?</h2>
+      <p>Easyblast is verantwoordelijk voor het gebruik van je gegevens zoals in deze verklaring staat.</p>
+      <dl class="legal__facts">
+        <div><dt>Bedrijf</dt><dd>Easyblast</dd></div>
+        <div><dt>Adres</dt><dd>Pluimpotweg 54, 4695 RS Sint-Maartensdijk</dd></div>
+        <div><dt>Tweede vestiging</dt><dd>Oudelandseweg 9, 3194 AR Hoogvliet</dd></div>
+        <div><dt>KvK-nummer</dt><dd>63578093</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:info@easyblast.nl">info@easyblast.nl</a></dd></div>
+        <div><dt>Telefoon</dt><dd><a href="tel:+31657564163">06-57564163</a></dd></div>
+      </dl>
+      <p>Heb je een vraag over je gegevens? Mail ons op <a href="mailto:info@easyblast.nl">info@easyblast.nl</a>.</p>
+
+      <h2 id="p-wat">Welke gegevens gebruiken we en waarvoor?</h2>
+      <p>We vragen nooit meer dan we nodig hebben. Per onderdeel lees je welke gegevens we gebruiken, waarom dat mag en hoe lang we ze bewaren.</p>
+
+      <div class="legal__use">
+        <h3>Contactformulier en e-mail</h3>
+        <p>Stuur je ons een bericht via het formulier of per e-mail? Dan gebruiken we je gegevens om je vraag te beantwoorden of een offerte te maken.</p>
+        <dl>
+          <div><dt>Welke gegevens</dt><dd>Naam, e-mailadres, telefoonnummer (als je dat invult) en je bericht.</dd></div>
+          <div><dt>Waarom mag dat?</dt><dd>Je vraagt ons zelf om een antwoord of een offerte (grondslag: overeenkomst bij een offerte of opdracht en gerechtvaardigd belang bij een algemene vraag).</dd></div>
+          <div><dt>Hoe lang?</dt><dd>Tot je vraag is afgehandeld en daarna nog maximaal 2 jaar. Wordt het een opdracht? Dan geldt de termijn voor offertes en facturen.</dd></div>
+        </dl>
+      </div>
+
+      <div class="legal__use">
+        <h3>Afspraak inplannen</h3>
+        <p>Plan je een afspraak via onze online agenda? Dan gebruiken we je gegevens om je afspraak vast te leggen en je een bevestiging te sturen.</p>
+        <dl>
+          <div><dt>Welke gegevens</dt><dd>Naam, e-mailadres, telefoonnummer en de datum, tijd, locatie en dienst van je afspraak.</dd></div>
+          <div><dt>Waarom mag dat?</dt><dd>Je boekt een plek in onze werkplaats (grondslag: overeenkomst).</dd></div>
+          <div><dt>Hoe lang?</dt><dd>Tot je afspraak voorbij is. Daarna halen we je gegevens uit de agenda.</dd></div>
+        </dl>
+      </div>
+
+      <div class="legal__use">
+        <h3>Aanmelden in de werkplaats</h3>
+        <p>Kom je zelf stralen of poedercoaten? Dan vul je je gegevens in op de iPad in de werkplaats of geef je ze aan ons door aan de balie. Daarmee maken we een klantenpas voor je aan. Die gebruik je om de machines te bedienen.</p>
+        <dl>
+          <div><dt>Welke gegevens</dt><dd>Dezelfde gegevens als bij je online afspraak: naam, e-mailadres en telefoonnummer.</dd></div>
+          <div><dt>Waarom mag dat?</dt><dd>We hebben ze nodig om je de machines te laten gebruiken (grondslag: overeenkomst).</dd></div>
+          <div><dt>Hoe lang?</dt><dd>Zolang je klant bij ons bent. Ben je 2 jaar niet meer geweest? Dan verwijderen we je klantenpas.</dd></div>
+        </dl>
+      </div>
+
+      <div class="legal__use">
+        <h3>Offertes, opdrachten en facturen</h3>
+        <p>Vraag je een offerte aan of geef je ons een opdracht? Dan gebruiken we je gegevens om het werk te plannen en uit te voeren en om de factuur te maken.</p>
+        <dl>
+          <div><dt>Welke gegevens</dt><dd>Naam, bedrijfsnaam, adres, e-mailadres, telefoonnummer, gegevens over de opdracht en betaalgegevens.</dd></div>
+          <div><dt>Waarom mag dat?</dt><dd>We hebben ze nodig om de opdracht uit te voeren (grondslag: overeenkomst). Facturen moeten we volgens de belastingwet bewaren (grondslag: wettelijke plicht).</dd></div>
+          <div><dt>Hoe lang?</dt><dd>7 jaar. Zo lang moeten we onze administratie volgens de wet bewaren.</dd></div>
+        </dl>
+      </div>
+
+      <div class="legal__use">
+        <h3>Bezoek aan de website</h3>
+        <p>Als je de website bekijkt, krijgt de server van onze hostingpartij automatisch technische gegevens binnen, zoals je IP-adres en het type browser. Die zijn alleen bedoeld om de website veilig te laten werken.</p>
+        <dl>
+          <div><dt>Waarom mag dat?</dt><dd>Een veilige en werkende website (grondslag: gerechtvaardigd belang).</dd></div>
+          <div><dt>Hoe lang?</dt><dd>Zo kort mogelijk, volgens de termijnen van onze hostingpartij Strato.</dd></div>
+        </dl>
+      </div>
+
+      <h2 id="p-delen">Met wie delen we je gegevens?</h2>
+      <p>We verkopen je gegevens nooit. We delen ze alleen met bedrijven die we nodig hebben om onze diensten te leveren:</p>
+      <ul class="legal__list">
+        <li><strong>Google reCAPTCHA</strong> controleert of het contactformulier door een mens wordt ingevuld en niet door een spamprogramma. Meer hierover lees je bij <a href="#/privacy/p-cookies">Cookies</a>.</li>
+        <li><strong>Railway</strong> (Railway Corporation, Verenigde Staten) host ons boekingssysteem. Dat systeem beheren we zelf. Railway bewaart de gegevens van je afspraak op zijn servers.</li>
+        <li><strong>Strato</strong> (Strato AG, Duitsland) host onze website en zorgt dat die online staat.</li>
+      </ul>
+      <p>Verder geven we gegevens alleen door als de wet ons dat verplicht, bijvoorbeeld aan de Belastingdienst.</p>
+
+      <h3>Gegevens buiten de Europese Unie</h3>
+      <p>Google en Railway zijn Amerikaanse bedrijven. Daardoor kunnen je gegevens ook in de Verenigde Staten worden opgeslagen en verwerkt. Dat mag op basis van het EU-VS Data Privacy Framework. Railway gebruikt daarnaast de standaardcontractbepalingen van de Europese Commissie.</p>
+
+      <h2 id="p-cookies">Cookies</h2>
+      <p>Onze website plaatst zelf geen cookies. We gebruiken geen bezoekersstatistieken en geen advertentiecookies. Het lettertype en de foto's staan op de website zelf. Je browser maakt daarvoor dus geen contact met andere bedrijven.</p>
+      <p>Alleen als je het contactformulier gaat invullen, laden we Google reCAPTCHA. Dat is nodig om spam tegen te houden. Google gebruikt daarbij onder meer je IP-adres en gegevens over je browser. Ook kan Google cookies plaatsen. Daarvoor gelden het <a href="https://policies.google.com/privacy?hl=nl" target="_blank" rel="noopener">privacybeleid<span class="sr-only"> (opent in nieuw tabblad)</span></a> en de <a href="https://policies.google.com/terms?hl=nl" target="_blank" rel="noopener">voorwaarden<span class="sr-only"> (opent in nieuw tabblad)</span></a> van Google.</p>
+      <p>Klik je op een link naar Google Maps, Instagram of Facebook? Dan ga je naar de website van dat bedrijf en gelden hun eigen privacyregels.</p>
+
+      <h2 id="p-veilig">Hoe beveiligen we je gegevens?</h2>
+      <p>We gaan zorgvuldig met je gegevens om. De website gebruikt een beveiligde verbinding (https) en het contactformulier is beschermd tegen spam. Alleen medewerkers die je gegevens nodig hebben voor hun werk kunnen erbij.</p>
+
+      <h2 id="p-rechten">Wat zijn je rechten?</h2>
+      <p>Je hebt het recht om:</p>
+      <ul class="legal__list">
+        <li>je gegevens in te zien;</li>
+        <li>onjuiste gegevens te laten verbeteren;</li>
+        <li>je gegevens te laten verwijderen;</li>
+        <li>bezwaar te maken tegen het gebruik van je gegevens of het gebruik te laten beperken;</li>
+        <li>je gegevens te ontvangen om ze aan een ander bedrijf te geven;</li>
+        <li>je toestemming in te trekken als je die eerder hebt gegeven.</li>
+      </ul>
+      <p>Stuur je verzoek naar <a href="mailto:info@easyblast.nl">info@easyblast.nl</a>. We reageren binnen een maand. Om zeker te weten dat het verzoek echt van jou komt, kunnen we je om een bevestiging vragen. Gegevens die we volgens de wet moeten bewaren, zoals facturen, verwijderen we pas als de bewaartermijn voorbij is.</p>
+
+      <h2 id="p-klacht">Een klacht?</h2>
+      <p>Ben je niet tevreden over hoe we met je gegevens omgaan? Laat het ons weten, dan zoeken we samen naar een oplossing. Je mag ook altijd een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens<span class="sr-only"> (opent in nieuw tabblad)</span></a>.</p>
+
+      <h2 id="p-wijz">Wijzigingen</h2>
+      <p>Verandert er iets in hoe we met gegevens omgaan? Dan passen we deze verklaring aan. Bovenaan zie je wanneer dat voor het laatst is gebeurd.</p>
+    </div>
+  </section>
+</div>
+
 </main>
 
 <footer class="site-footer dark">
@@ -1310,6 +1466,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="footer-bottom">
       <p>&copy; <span id="year">2026</span> Easyblast</p>
       <p class="footer-ids"><span>KvK-nummer 63578093</span><span>Btw-id NL002261367B19</span></p>
+      <p><a href="#/privacy">Privacyverklaring</a></p>
       <p>Foto's: @easyblast_ op Instagram</p>
     </div>
   </div>
@@ -1394,7 +1551,8 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     "zakelijk": "Zakelijk en mobiel stralen | Easyblast",
     "services": "Services | Easyblast",
     "over-ons": "Over ons | Easyblast",
-    "contact": "Contact | Easyblast"
+    "contact": "Contact | Easyblast",
+    "privacy": "Privacyverklaring | Easyblast"
   };
 
   /* Openingstijden voor de open/dicht-melding (minuten na middernacht; 0 = zondag).
@@ -1516,6 +1674,12 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       note.textContent = u ? "Na het versturen bevestigt u kort dat u geen robot bent." : "Na het versturen bevestig je kort dat je geen robot bent.";
     }
     if (FS_URL) form.action = FS_URL;
+    var plink = document.createElement("a");
+    plink.href = "#/privacy"; plink.textContent = "privacyverklaring";
+    note.appendChild(document.createTextNode(" Lees in onze "));
+    note.appendChild(plink);
+    note.appendChild(document.createTextNode(u ? " wat we met uw gegevens doen." : " wat we met je gegevens doen."));
+
 
     var subj = slot.getAttribute("data-subject");
     if (subj) Array.prototype.forEach.call(frag.querySelector("select").options, function(o){ if (o.text === subj) o.selected = true; });
