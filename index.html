@@ -521,6 +521,25 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .legal__list li::marker{color:var(--indigo)}
 mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4em;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
+/* ---------- Veelgestelde vragen ---------- */
+.faq-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.faq-jump a{font-size:.95rem;font-weight:620;text-decoration:none;color:var(--indigo);background:#fff;border-radius:999px;padding:.55rem 1rem;box-shadow:var(--shadow-sm)}
+.faq-jump a:hover{background:var(--indigo-050)}
+.faq-group{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.25rem,4vw,5rem);padding-block:clamp(2.5rem,2rem + 2.5vw,4rem);border-top:1px solid var(--line);scroll-margin-top:90px}
+.faq-group:first-child{border-top:0;padding-top:0}
+.faq-group:last-child{padding-bottom:0}
+.faq-group > h2{font-size:clamp(1.6rem,1.25rem + 1.2vw,2.25rem);font-style:italic;font-weight:830;font-stretch:86%;letter-spacing:-.02em;line-height:1.05;margin:0}
+.faq-q{padding-block:1.35rem;border-bottom:1px solid var(--line)}
+.faq-q:first-child{padding-top:0}
+.faq-q:last-child{border-bottom:0;padding-bottom:0}
+.faq-q h3{font-size:1.2rem;margin:0 0 .45rem}
+.faq-q p{margin:0;max-width:62ch}
+.faq-q p + p{margin-top:.6rem}
+.faq-loc{font-weight:680;margin-top:1rem !important}
+.faq-q .hours{margin:.4rem 0 1rem;max-width:26rem}
+.faq-q .hours-note{max-width:26rem;margin:-.4rem 0 1rem}
+.faq-q > :last-child{margin-bottom:0}
+@media (max-width:800px){.faq-group{grid-template-columns:1fr}}
 /* ---------- Mobiele actiebalk ---------- */
 .mobile-cta{display:none}
 @media (max-width:700px){
@@ -1246,7 +1265,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
     <div class="wrap">
       <p class="crumbs"><a href="#/">Home</a> / Contact</p>
       <h1 class="display t-page">Vragen over onze diensten?</h1>
-      <p class="lead">Bel, mail of vul het formulier in. Een afspraak plan je ook direct online, in ongeveer een minuut.</p>
+      <p class="lead">Bel, mail of vul het formulier in. Een afspraak plan je ook direct online, in ongeveer een minuut. Misschien staat je antwoord al bij de <a class="tlink" href="#/veelgestelde-vragen">veelgestelde vragen</a>.</p>
       <div class="actions"><a class="btn btn--primary" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Direct online boeken<span class="sr-only"> (opent in nieuw tabblad)</span></a></div>
     </div>
   </section>
@@ -1297,6 +1316,127 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
   </section>
 </div>
 
+<!-- ================================================================= VEELGESTELDE VRAGEN -->
+<div data-page="veelgestelde-vragen">
+  <section class="phead">
+    <div class="wrap">
+      <p class="crumbs"><a href="#/">Home</a> / Veelgestelde vragen</p>
+      <h1 class="display t-page">Veelgestelde vragen.</h1>
+      <p class="lead">De antwoorden op de vragen die we het vaakst krijgen. Staat jouw vraag er niet bij? Bel of mail ons gerust.</p>
+      <nav class="faq-jump" aria-label="Onderwerpen">
+        <a href="#/veelgestelde-vragen/faq-afspraak">Afspraak en openingstijden</a>
+        <a href="#/veelgestelde-vragen/faq-zelf">Zelf stralen en poedercoaten</a>
+        <a href="#/veelgestelde-vragen/faq-kosten">Kosten en betalen</a>
+        <a href="#/veelgestelde-vragen/faq-uitbesteden">Uitbesteden en zakelijk</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="faq-group" id="faq-afspraak">
+        <h2>Afspraak en openingstijden</h2>
+        <div>
+          <div class="faq-q">
+            <h3>Moet ik een afspraak maken?</h3>
+            <p>Ja. Plan je bezoek eerst in via onze <a class="tlink" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">online agenda<span class="sr-only"> (opent in nieuw tabblad)</span></a>. Zonder afspraak is er vaak geen machine vrij en dat is zonde van je reis.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Wanneer zijn jullie open?</h3>
+            <p class="faq-loc">Sint-Maartensdijk</p>
+            <dl class="hours" data-hours="smd"><div><dt>Dinsdag</dt><dd>18:00 – 21:00</dd></div><div><dt>Zaterdag</dt><dd>09:00 – 16:00</dd></div></dl>
+            <p class="faq-loc">Hoogvliet</p>
+            <dl class="hours" data-hours="hgv"><div><dt>Woensdag</dt><dd>08:00 – 15:30</dd></div></dl>
+          </div>
+          <div class="faq-q">
+            <h3>Hoe ver van tevoren moet ik boeken?</h3>
+            <p>In de online agenda zie je direct welke dagen en tijden nog vrij zijn. Je kunt tot ongeveer twee maanden vooruit boeken en uiterlijk 12 uur van tevoren.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Hoeveel tijd moet ik boeken?</h3>
+            <p>Dat hangt af van je onderdeel. In de agenda staan vaste klussen met de tijd die erbij hoort, zoals een set stalen velgen. Bij stralen kun je ook zelf de duur kiezen. Twijfel je? Bel of mail ons, dan denken we mee.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Kan ik mijn afspraak verzetten of afzeggen?</h3>
+            <p>Bel ons op <a class="tlink" href="tel:+31657564163">06-57564163</a>. Doe dat zo vroeg mogelijk, dan kan iemand anders je plek gebruiken.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-group" id="faq-zelf">
+        <h2>Zelf stralen en poedercoaten</h2>
+        <div>
+          <div class="faq-q">
+            <h3>Heb ik ervaring nodig?</h3>
+            <p>Nee. We leggen je uit hoe de machines werken en helpen je in de werkplaats als je vragen hebt.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Wat kan ik bij jullie stralen?</h3>
+            <p>Vooral metalen onderdelen: van auto- en motoronderdelen en velgen tot tuin- en balkonhekken. Ook blank aluminium en RVS kun je bij ons stralen.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Wat is het verschil tussen zandstralen en glasparelstralen?</h3>
+            <p>Met grof straalmiddel haal je snel roest en verf weg. Glasparel is zachter en geschikt voor fijn straalwerk, bijvoorbeeld als het oppervlak mooi glad moet blijven. Welke het beste past, hangt af van je onderdeel en het resultaat dat je wilt.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Welke kleuren hebben jullie?</h3>
+            <p>We hebben ruim 200 kleuren poeder op voorraad. Daar kies je uit: eigen poeder meenemen kan niet.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Hoe lang duurt poedercoaten?</h3>
+            <p>Reken voor één laag op ongeveer drie kwartier: zo'n 20 minuten in de cabine en 25 minuten in de oven. Daarna moet het onderdeel nog afkoelen. Kies je voor twee of drie lagen? Dan herhaal je dit per laag.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Wat moet ik meenemen?</h3>
+            <p>Straalhandschoenen kun je bij ons kopen. Voor de rest zorg je zelf, zoals een overall of andere werkkleding en een stofmasker.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-group" id="faq-kosten">
+        <h2>Kosten en betalen</h2>
+        <div>
+          <div class="faq-q">
+            <h3>Wat kost het?</h3>
+            <p>De prijzen voor de zelfservice vind je binnenkort in de online agenda. Wil je het uitbesteden tegen een vaste prijs? Vraag dan een offerte aan.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Hoe kan ik betalen?</h3>
+            <p>Je kunt contant of met de pin betalen.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-group" id="faq-uitbesteden">
+        <h2>Uitbesteden en zakelijk</h2>
+        <div>
+          <div class="faq-q">
+            <h3>Kunnen jullie het ook voor mij doen?</h3>
+            <p>Ja. Doe je het liever niet zelf? Dan stralen en poedercoaten wij het voor je. Vraag een offerte aan via het formulier op de <a class="tlink" href="#/contact">contactpagina</a>.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Werken jullie ook voor bedrijven?</h3>
+            <p>Ja, sinds 2014 werken we voor bedrijven: van kleine onderdelen tot grote projecten. Lees meer op de pagina <a class="tlink" href="#/zakelijk">Zakelijk</a>.</p>
+          </div>
+          <div class="faq-q">
+            <h3>Komen jullie ook op locatie?</h3>
+            <p>Ja, voor bedrijven. Kan uw product niet vervoerd worden? Dan komt onze mobiele straalservice naar u toe. We stralen droog of nat. Natstralen geeft nauwelijks stof en is daardoor geschikt voor ATEX-zones. Lees meer over <a class="tlink" href="#/zakelijk/mobiel-stralen">mobiel stralen</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight" aria-labelledby="cta-faq">
+    <div class="wrap">
+      <div class="cta">
+        <h2 class="display" id="cta-faq">Staat je vraag er niet bij?</h2>
+        <p>Bel, mail of stuur ons een bericht. We helpen je graag verder.</p>
+        <div class="actions"><a class="btn btn--white" href="#/contact">Neem contact op</a><a class="btn btn--line" href="tel:+31657564163"><svg aria-hidden="true"><use href="#i-phone"/></svg>06-57564163</a></div>
+      </div>
+    </div>
+  </section>
+</div>
 <!-- ================================================================= PRIVACY -->
 <div data-page="privacy">
   <section class="phead">
@@ -1466,6 +1606,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
           <li><a href="#/services">Services</a></li>
           <li><a href="#/over-ons">Over ons</a></li>
           <li><a href="#/contact">Contact</a></li>
+          <li><a href="#/veelgestelde-vragen">Veelgestelde vragen</a></li>
         </ul>
       </div>
     </div>
@@ -1558,6 +1699,7 @@ mark.fill{background:#FFE7A0;color:var(--ink);border-radius:6px;padding:.05em .4
     "services": "Services | Easyblast",
     "over-ons": "Over ons | Easyblast",
     "contact": "Contact | Easyblast",
+    "veelgestelde-vragen": "Veelgestelde vragen | Easyblast",
     "privacy": "Privacyverklaring | Easyblast"
   };
 
