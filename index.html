@@ -308,6 +308,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 
 .howto{margin-top:.5rem;padding:1.75rem 1.85rem;border-radius:var(--r);background:var(--mist)}
 .dark .howto{background:var(--navy-2);box-shadow:var(--hi)}
+.sec--mist .howto{background:#fff}
 .howto h3{font-size:1.05rem;margin-bottom:1rem}
 .howto ol{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:.7rem}
 .howto li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:.65rem;align-items:start;line-height:1.45}
@@ -606,49 +607,23 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     </div>
   </div>
 
-  <section class="sec sec--mist" id="zo-werkt-het" aria-labelledby="story-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="display t-sec" id="story-title">Zo werkt zelfservice.</h2>
-        <p>Van online afspraak tot een onderdeel dat er weer als nieuw uitziet, in vier stappen.</p>
-      </div>
-      <div class="story__grid">
-        <div class="story__media" aria-hidden="true">
-          <div class="story__frame">
-            <img class="is-on" src="img/pand-hoogvliet.webp" alt="" width="1119" height="1400">
-            <img src="img/straalkasten-blauw.webp" alt="" loading="lazy" width="1118" height="1400">
-            <img src="img/straalkast-binnen.webp" alt="" loading="lazy" width="1050" height="1400">
-            <img src="img/poederpistool.webp" alt="" loading="lazy" width="1118" height="1400">
-            <span class="story__count">Stap <span data-story-n>1</span> van 4</span>
-          </div>
+  <section class="sec sec--mist" aria-labelledby="part-title">
+    <div class="wrap split">
+      <figure class="ph ph--45"><img src="img/straalkasten-blauw.webp" alt="Een rij straalkasten die klaarstaan voor gebruik" loading="lazy" width="1118" height="1400"></figure>
+      <div>
+        <span class="tag">Particulier</span>
+        <h2 class="display t-sec" id="part-title">Particulier stralen en poedercoaten.</h2>
+        <p>Zelf je voertuig, interieur of woning(delen) stralen? Bij Easyblast kan dat, met een zelfservice-concept dat uniek is in Nederland. In onze werkplaats staan straalkasten, straalcabines en moderne oplossingen voor je klaar. Liever uitbesteden? Ook dat kan.</p>
+        <p>Kom gerust langs om de mogelijkheden en onze werkwijze te bekijken.</p>
+        <ul class="ticks biz__list">
+          <li>Zelf stralen met grof straalmiddel of met glasparel voor fijn straalwerk</li>
+          <li>Zelf poedercoaten in onze cabine en oven</li>
+          <li>Begeleiding en advies in de werkplaats</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn--primary" href="#/particulier">Voor particulieren</a>
+          <a class="btn btn--line" href="#/particulier/zo-werkt-het">Zo werkt zelfservice</a>
         </div>
-        <ol class="story__steps">
-          <li class="story__step is-on">
-            <figure class="ph story__inline"><img src="img/pand-hoogvliet.webp" alt="Het pand van Easyblast in Hoogvliet" loading="lazy" width="1119" height="1400"></figure>
-            <span class="story__n" aria-hidden="true">1</span>
-            <h3>Plan je afspraak online</h3>
-            <p>Kies in onze online agenda een moment dat je uitkomt. Je ziet direct welke data er nog vrij zijn.</p>
-            <p><a class="tlink" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Bekijk beschikbare data</a></p>
-          </li>
-          <li class="story__step">
-            <figure class="ph story__inline"><img src="img/straalkasten-blauw.webp" alt="Een rij straalkasten die klaarstaan voor gebruik" loading="lazy" width="1118" height="1400"></figure>
-            <span class="story__n" aria-hidden="true">2</span>
-            <h3>Klantenpas en iPad</h3>
-            <p>Bij de balie haal je je klantenpas. Op de iPads vul je je gegevens in en daarna is de machine klaar voor gebruik.</p>
-          </li>
-          <li class="story__step">
-            <figure class="ph story__inline"><img src="img/straalkast-binnen.webp" alt="Onderdelen in de straalkast" loading="lazy" width="1050" height="1400"></figure>
-            <span class="story__n" aria-hidden="true">3</span>
-            <h3>Stralen</h3>
-            <p>In de straalkast haal je roest, verf, vernis en vuil weg. We hebben straalkasten met grof straalmiddel en straalkasten met glasparel voor fijn straalwerk. Welke het beste past, hangt af van je onderdeel en het resultaat dat je wilt.</p>
-          </li>
-          <li class="story__step">
-            <figure class="ph story__inline"><img src="img/poederpistool.webp" alt="Het poederpistool in de poedercoatcabine" loading="lazy" width="1118" height="1400"></figure>
-            <span class="story__n" aria-hidden="true">4</span>
-            <h3>Poedercoaten en uitharden</h3>
-            <p>Is alles kaal? Dan breng je in de cabine de poedercoating aan. In de oven vloeit het poeder uit en hardt het uit tot een egale, duurzame laag.</p>
-          </li>
-        </ol>
       </div>
     </div>
   </section>
@@ -657,8 +632,9 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     <div class="wrap split">
       <div>
         <span class="tag">Zakelijk</span>
-        <h2 class="display t-sec" id="biz-title">Stralen voor bedrijven, ook op locatie.</h2>
-        <p>Kleine en grote projecten stralen en poedercoaten we in onze eigen werkplaats. Kan uw product niet vervoerd worden? Dan komt onze mobiele straalservice naar u toe.</p>
+        <h2 class="display t-sec" id="biz-title">Zakelijk stralen en poedercoaten.</h2>
+        <p>Sinds 2014 hebben we veel ervaring opgedaan en diverse projecten opgeleverd. Of het nu om een klein of een groot project gaat: we denken graag met u mee.</p>
+        <p>We stralen en poedercoaten in onze eigen werkplaats. Kan uw product niet vervoerd worden? Dan komt onze mobiele straalservice naar u toe.</p>
         <ul class="ticks biz__list">
           <li>Droogstralen en natstralen</li>
           <li>Natstralen geeft nauwelijks stof, dus ook geschikt voor ATEX-zones</li>
@@ -793,21 +769,68 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
             <a class="btn btn--line" href="tel:+31657564163"><svg aria-hidden="true"><use href="#i-phone"/></svg>06-57564163</a>
           </div>
         </div>
-        <figure class="ph ph--45"><img src="img/straalkast.webp" alt="Een klant aan het werk bij een straalkast" width="1119" height="1400"></figure>
+        <figure class="ph ph--45"><img src="img/hero-coaten.webp" alt="Onderdelen worden gepoedercoat in een felgroene kleur" width="1440" height="1800"></figure>
       </div>
       <ul class="jump">
-        <li><a href="#/particulier/zandstralen"><strong>Zelfservice zand- en glasparelstralen</strong><span>Stap 1: roest en verf eraf</span></a></li>
-        <li><a href="#/particulier/poedercoaten"><strong>Zelfservice poedercoaten</strong><span>Stap 2: een nieuwe laag</span></a></li>
+        <li><a href="#/particulier/zandstralen"><strong>Zelfservice zand- en glasparelstralen</strong><span>Eerst: roest en verf eraf</span></a></li>
+        <li><a href="#/particulier/poedercoaten"><strong>Zelfservice poedercoaten</strong><span>Daarna: een nieuwe laag</span></a></li>
         <li><a href="#/zakelijk"><strong>Op zoek naar zakelijke diensten?</strong><span>Meer over onze zakelijke service</span></a></li>
         <li class="is-book"><a data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener"><strong>Direct online boeken</strong><span>Bekijk beschikbare data en plan je klus in</span></a></li>
       </ul>
     </div>
   </section>
 
-  <section class="sec" id="zandstralen" aria-labelledby="p-straal">
+  <section class="sec" id="zo-werkt-het" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="display t-sec" id="story-title">Zo werkt zelfservice.</h2>
+        <p>Van online afspraak tot een onderdeel dat er weer als nieuw uitziet, in vier stappen.</p>
+      </div>
+      <div class="story__grid">
+        <div class="story__media" aria-hidden="true">
+          <div class="story__frame">
+            <img class="is-on" src="img/pand-hoogvliet.webp" alt="" loading="lazy" width="1119" height="1400">
+            <img src="img/straalkasten-blauw.webp" alt="" loading="lazy" width="1118" height="1400">
+            <img src="img/straalkast.webp" alt="" loading="lazy" width="1119" height="1400">
+            <img src="img/poederpistool.webp" alt="" loading="lazy" width="1118" height="1400">
+            <span class="story__count">Stap <span data-story-n>1</span> van 4</span>
+          </div>
+        </div>
+        <ol class="story__steps">
+          <li class="story__step is-on">
+            <figure class="ph story__inline"><img src="img/pand-hoogvliet.webp" alt="Het pand van Easyblast in Hoogvliet" loading="lazy" width="1119" height="1400"></figure>
+            <span class="story__n" aria-hidden="true">1</span>
+            <h3>Plan je afspraak online</h3>
+            <p>Kies in onze online agenda een moment dat je uitkomt. Je ziet direct welke data er nog vrij zijn.</p>
+            <p><a class="tlink" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">Bekijk beschikbare data</a></p>
+          </li>
+          <li class="story__step">
+            <figure class="ph story__inline"><img src="img/straalkasten-blauw.webp" alt="Een rij straalkasten die klaarstaan voor gebruik" loading="lazy" width="1118" height="1400"></figure>
+            <span class="story__n" aria-hidden="true">2</span>
+            <h3>Klantenpas en iPad</h3>
+            <p>Bij de balie haal je je klantenpas. Op de iPads vul je je gegevens in en daarna is de machine klaar voor gebruik.</p>
+          </li>
+          <li class="story__step">
+            <figure class="ph story__inline"><img src="img/straalkast.webp" alt="Een klant aan het werk bij een straalkast" loading="lazy" width="1119" height="1400"></figure>
+            <span class="story__n" aria-hidden="true">3</span>
+            <h3>Stralen</h3>
+            <p>In de straalkast haal je roest, verf, vernis en vuil weg. We hebben straalkasten met grof straalmiddel en straalkasten met glasparel voor fijn straalwerk. Welke het beste past, hangt af van je onderdeel en het resultaat dat je wilt.</p>
+          </li>
+          <li class="story__step">
+            <figure class="ph story__inline"><img src="img/poederpistool.webp" alt="Het poederpistool in de poedercoatcabine" loading="lazy" width="1118" height="1400"></figure>
+            <span class="story__n" aria-hidden="true">4</span>
+            <h3>Poedercoaten en uitharden</h3>
+            <p>Is alles kaal? Dan breng je in de cabine de poedercoating aan. In de oven vloeit het poeder uit en hardt het uit tot een egale, duurzame laag.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--mist" id="zandstralen" aria-labelledby="p-straal">
     <div class="wrap split split--top">
       <div>
-        <span class="tag">Stap 1</span>
+        <span class="tag">Zelf stralen</span>
         <h2 class="display t-sec" id="p-straal">Zand- en glasparelstralen.</h2>
         <p>Met zandstralen maak je metalen voorwerpen snel en eenvoudig schoon. Vooral roest en verf krijg je er zo af. Bij Easyblast doe je dat zelf in een van onze straalkasten, met grof straalmiddel of met glasparel voor fijn straalwerk.</p>
         <div class="lists">
@@ -834,7 +857,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
             <li>Haal een klantenpas bij de balie.</li>
             <li>Vul je gegevens in op de iPads.</li>
             <li>Daarna is de machine klaar voor gebruik.</li>
-            <li>Is alles eraf? Ga door naar stap 2: poedercoaten. Dat kan ook bij ons.</li>
+            <li>Is alles eraf? Ga daarna door met poedercoaten. Dat kan ook bij ons.</li>
           </ol>
         </div>
       </div>
@@ -849,7 +872,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
   <section class="sec dark" id="poedercoaten" aria-labelledby="p-coat">
     <div class="wrap split split--top split--flip">
       <div>
-        <span class="tag">Stap 2</span>
+        <span class="tag">Zelf poedercoaten</span>
         <h2 class="display t-sec" id="p-coat">Poedercoaten.</h2>
         <p>Met poedercoaten geef je een voorwerp een beschermlaag in de kleur die jij wilt, met een duurzaam en milieuvriendelijk proces. In de poedercoatcabine breng je het poeder aan op het voorwerp. Daarna gaat het de oven in, waar het poeder uitvloeit en uithardt. Is het afgekoeld, dan is het klaar.</p>
         <div class="lists">
@@ -1616,7 +1639,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
       window.scrollTo(0, 0);
       if (!first) { var h1 = document.querySelector('[data-page="' + page + '"] h1'); if (h1) { h1.setAttribute("tabindex","-1"); h1.focus({ preventScroll:true }); } }
     }
-    if (page === "home") setStep(0);
+    if (page === "particulier") setStep(0);
     first = false;
   }
   window.addEventListener("hashchange", route);
