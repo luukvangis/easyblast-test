@@ -330,9 +330,11 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .review:first-child blockquote{font-size:clamp(1.5rem,1.1rem + 1.3vw,2.35rem);font-style:italic;font-weight:720;font-stretch:90%;letter-spacing:-.015em;line-height:1.2}
 .review:first-child blockquote::before{content:"";display:block;width:2.25rem;height:1.7rem;margin-bottom:1.25rem;background:var(--peri);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M0 24V14C0 6 4 1.5 12 0l1.5 3.5C9 5 7 8 7 12h6v12zm18 0V14c0-8 4-12.5 12-14l1.5 3.5C27 5 25 8 25 12h6v12z'/%3E%3C/svg%3E") no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M0 24V14C0 6 4 1.5 12 0l1.5 3.5C9 5 7 8 7 12h6v12zm18 0V14c0-8 4-12.5 12-14l1.5 3.5C27 5 25 8 25 12h6v12z'/%3E%3C/svg%3E") no-repeat}
 .review figcaption{margin-top:auto;font-weight:680;font-size:.95rem;color:var(--muted)}
+.reviews__src{margin:1.75rem 0 0;font-size:.92rem;color:var(--muted);max-width:none}
+.reviews__src a{color:var(--ink);white-space:nowrap}
 .review:first-child figcaption{color:rgba(255,255,255,.82)}
-@media (max-width:960px){.reviews{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.reviews{grid-template-columns:1fr}.review:first-child{grid-column:auto}}
+@media (max-width:960px){.reviews{grid-template-columns:1fr 1fr}.review:last-child:nth-child(even){grid-column:span 2}}
+@media (max-width:600px){.reviews{grid-template-columns:1fr}.review:first-child,.review:last-child:nth-child(even){grid-column:auto}}
 
 /* ---------- Locaties ---------- */
 .locs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
@@ -484,6 +486,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 .footer-logo img{height:38px;width:auto;margin-bottom:1.5rem}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;border-top:1px solid var(--line-dark);margin-top:4rem;padding-top:1.5rem;font-size:.85rem}
 .footer-bottom p{margin:0}
+.footer-ids{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 
 /* ---------- Mobiele actiebalk ---------- */
 .mobile-cta{display:none}
@@ -854,6 +857,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
         <div class="howto">
           <h3>Zo werkt het</h3>
           <ol>
+            <li><span>Plan eerst <a class="tlink" data-book href="https://easyblast-planning.up.railway.app/boeken" target="_blank" rel="noopener">online je afspraak<span class="sr-only"> (opent in nieuw tabblad)</span></a>. Zonder afspraak is er vaak geen plek vrij.</span></li>
             <li>Haal een klantenpas bij de balie.</li>
             <li>Vul je gegevens in op de iPads.</li>
             <li>Daarna is de machine klaar voor gebruik.</li>
@@ -1305,6 +1309,7 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     </div>
     <div class="footer-bottom">
       <p>&copy; <span id="year">2026</span> Easyblast</p>
+      <p class="footer-ids"><span>KvK-nummer 63578093</span><span>Btw-id NL002261367B19</span></p>
       <p>Foto's: @easyblast_ op Instagram</p>
     </div>
   </div>
@@ -1399,13 +1404,19 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     { key:"hgv", open:{3:[[450,930]]} }                    /* wo 07:30-15:30 */
   ];
 
+  /* Reviews van Google (Easyblast Sint-Maartensdijk). Tekst zoals de klant die op Google schreef.
+     Houd het aantal op 5 of 8: dan sluit het raster netjes. */
   var REVIEWS = [
     { name:"Stef Macaré", text:"Super leuk bedrijf, leuk om zelf te doen. Professionele spullen en personeel. Velgen zien er weer als nieuw uit." },
+    { name:"Esmeralda Kastelein", text:"Super blij mee goed begeleid. Heel leuk om het zelf te doen. En heel mooi geworden." },
     { name:"Jeroen Saarloos", text:"Goede service, eerlijke prijzen en gezellig! Vaste adres als ik iets moet stralen en coaten." },
+    { name:"B Quist", text:"Ik maak met regelmaat gebruik van de service. op een betaalbare en leuke manier je spullen gepoedercoat! Absoluut aan te raden." },
     { name:"John van Oevelen", text:"Goede service en zeer gezellig! Zeker voor herhaling vatbaar!" },
+    { name:"Erwin & Patricia", text:"Super toffe service en fijn geholpen. Wij hebben nu mooie velgjes voor onder onze camperbus!" },
     { name:"Christian de Cock", text:"Vandaag voor de eerste maal langsgeweest en super tevreden. …" },
     { name:"Wessel Blok", text:"Dit is echt leuk om te doen! …" }
   ];
+  var REVIEWS_URL = "https://www.google.com/maps?cid=13882338804344088147";
 
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
 
@@ -1417,6 +1428,8 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     box.innerHTML = REVIEWS.map(function(r){
       return '<figure class="review"><blockquote><p style="margin:0">' + esc(r.text) + '</p></blockquote><figcaption>' + esc(r.name) + '</figcaption></figure>';
     }).join("");
+    /* Verplicht volgens de ACM: waar komen de reviews vandaan en worden ze gecontroleerd */
+    box.insertAdjacentHTML("afterend", '<p class="reviews__src">Een selectie uit onze reviews op Google. We nemen ze over zoals klanten ze daar schreven en controleren ze niet zelf. <a class="tlink" href="' + REVIEWS_URL + '" target="_blank" rel="noopener">Bekijk alle reviews op Google<span class="sr-only"> (opent in nieuw tabblad)</span></a></p>');
   });
 
   /* ---------- Contactgegevens ---------- */
