@@ -323,11 +323,11 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
 
 /* ---------- Reviews ---------- */
 .reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-.review{margin:0;padding:clamp(1.6rem,2.6vw,2.4rem);border-radius:var(--r-lg);background:var(--mist);display:flex;flex-direction:column;gap:1.5rem}
+.review{margin:0;padding:clamp(1.35rem,2.1vw,1.9rem);border-radius:var(--r-lg);background:var(--mist);display:flex;flex-direction:column;gap:1.1rem}
 .sec--mist .review{background:#fff;box-shadow:var(--shadow-sm)}
 .review:first-child{grid-column:span 2;background:var(--indigo);color:#fff;box-shadow:var(--hi)}
-.review blockquote{margin:0;font-size:1.125rem;line-height:1.5;font-weight:450}
-.review:first-child blockquote{font-size:clamp(1.5rem,1.1rem + 1.3vw,2.35rem);font-style:italic;font-weight:720;font-stretch:90%;letter-spacing:-.015em;line-height:1.2}
+.review blockquote{margin:0;font-size:1.05rem;line-height:1.5;font-weight:450}
+.review:first-child blockquote{font-size:clamp(1.3rem,1rem + .85vw,1.75rem);font-style:italic;font-weight:720;font-stretch:90%;letter-spacing:-.015em;line-height:1.2}
 .review:first-child blockquote::before{content:"";display:block;width:2.25rem;height:1.7rem;margin-bottom:1.25rem;background:var(--peri);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M0 24V14C0 6 4 1.5 12 0l1.5 3.5C9 5 7 8 7 12h6v12zm18 0V14c0-8 4-12.5 12-14l1.5 3.5C27 5 25 8 25 12h6v12z'/%3E%3C/svg%3E") no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M0 24V14C0 6 4 1.5 12 0l1.5 3.5C9 5 7 8 7 12h6v12zm18 0V14c0-8 4-12.5 12-14l1.5 3.5C27 5 25 8 25 12h6v12z'/%3E%3C/svg%3E") no-repeat}
 .review figcaption{margin-top:auto;font-weight:680;font-size:.95rem;color:var(--muted)}
 .reviews__src{margin:1.75rem 0 0;font-size:.92rem;color:var(--muted);max-width:none}
@@ -1411,11 +1411,12 @@ h1 + .lead,.crumbs + h1 + .lead{margin-top:1.75rem}
     { name:"Esmeralda Kastelein", text:"Super blij mee goed begeleid. Heel leuk om het zelf te doen. En heel mooi geworden." },
     { name:"Jeroen Saarloos", text:"Goede service, eerlijke prijzen en gezellig! Vaste adres als ik iets moet stralen en coaten." },
     { name:"B Quist", text:"Ik maak met regelmaat gebruik van de service. op een betaalbare en leuke manier je spullen gepoedercoat! Absoluut aan te raden." },
-    { name:"John van Oevelen", text:"Goede service en zeer gezellig! Zeker voor herhaling vatbaar!" },
-    { name:"Erwin & Patricia", text:"Super toffe service en fijn geholpen. Wij hebben nu mooie velgjes voor onder onze camperbus!" },
-    { name:"Christian de Cock", text:"Vandaag voor de eerste maal langsgeweest en super tevreden. …" },
-    { name:"Wessel Blok", text:"Dit is echt leuk om te doen! …" }
+    { name:"Erwin & Patricia", text:"Super toffe service en fijn geholpen. Wij hebben nu mooie velgjes voor onder onze camperbus!" }
   ];
+  /* Reserve (ook van Google), nu niet getoond:
+     { name:"John van Oevelen", text:"Goede service en zeer gezellig! Zeker voor herhaling vatbaar!" },
+     { name:"Christian de Cock", text:"Vandaag voor de eerste maal langsgeweest en super tevreden. …" },
+     { name:"Wessel Blok", text:"Dit is echt leuk om te doen! …" } */
   var REVIEWS_URL = "https://www.google.com/maps?cid=13882338804344088147";
 
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
